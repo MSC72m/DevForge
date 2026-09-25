@@ -1,8 +1,6 @@
 {
   "extensions": [
     "~/.pi/agent/npm/node_modules/@dietrichgebert/ponytail/pi-extension/index.js",
-    "~/.pi/agent/npm/node_modules/@henryqw/pi-ask-question/extensions/ask-question.ts",
-    "~/.pi/agent/npm/node_modules/@narumitw/pi-lsp/dist/index.ts",
     "~/.pi/agent/npm/node_modules/@sreetej510/pi-usage/dist/index.js",
     "~/.pi/agent/npm/node_modules/pi-caveman/extensions/caveman.ts",
     "~/.pi/agent/npm/node_modules/pi-impeccable-skill/extensions/impeccable.js"
