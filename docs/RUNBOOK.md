@@ -148,6 +148,25 @@ months, so **rotation is still required** — assume it was copied.
 
 ## Troubleshooting
 
+- **OMP `/login antigravity-cli` "succeeds" in browser but OMP shows no
+  models / "No OAuth accounts found" (macOS keychain harvest bug, diagnosed
+  2026-12-20):** OMP spawns `agy acp --login` into a temp HOME; `agy`
+  completes OAuth (see `~/.omp/antigravity-cli/gemini/logins/login-*/…/log/acp-login-*.log` —
+  "authenticated successfully") but stores the token in the real login
+  Keychain, so OMP's temp profile harvest finds nothing. Side effect: the
+  **main `agy` keychain token is overwritten** with the OMP-login account.
+  Fix: launch OMP with the DevForge shim as its agy binary —
+  `PI_AGY_PATH=~/code/DevForge/scripts/omp-agy-shim.sh omp`, then
+  `/login antigravity-cli` again. The shim pre-creates the
+  `antigravity-keyring-unavailable` marker so `agy` uses its file token
+  store inside the OMP profile (harvestable), and pre-creates the data
+  subdirs whose absence caused "summary store open failed". Verify:
+  `omp token antigravity-cli --list` shows an account and
+  `omp models antigravity-cli` lists Helium. Afterwards restore the main
+  CLI account if needed: run bare `agy`, `/logout`, exit, run `agy` again
+  and sign in with the main subscription (isolated `agy1`/`agy2` profiles
+  are unaffected — they use file tokens).
+
 - **`omp` hangs on startup / extension load errors:** check
   `~/.omp/agent/settings.json` extensions — legacy Pi extensions importing
   `@earendil-works/pi-tui` fail on OMP 19.x. Remove them (see DECISIONS #7).
