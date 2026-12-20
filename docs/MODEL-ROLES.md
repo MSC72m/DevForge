@@ -8,16 +8,16 @@ YAML wins — fix this file in the same commit.
 
 | Role | Model (assisted) | Thinking | Fallback chain | Why |
 |---|---|---|---|---|
-| `default` | `9router/oc/muse-ember-1.1-free` | high | hy4-flash-free → deepseek-flash-free | Highest frequency → free workhorse (quota-first). 1M ctx in catalog. |
-| `smol` | `9router/oc/deepseek-v4.1-flash-free` | low | hy4-flash-free → mimo-v2.6-flash-free | Frequent+narrow: scout/sonic/utility. |
-| `tiny` | `9router/oc/deepseek-v4.1-flash-free` | minimal | hy4-flash-free:low | Titles/background glue. Never subscription quota. |
-| `commit` | `9router/oc/deepseek-v4.1-flash-free` | low | hy4-flash-free:low | Commit messages. |
-| `memory` | `9router/oc/deepseek-v4.1-flash-free` | low | hy4-flash-free:low | Memory helpers (backend currently off). |
-| `widget` | `9router/oc/deepseek-v4.1-flash-free` | minimal | — | Status widgets for background jobs. |
-| `task` | `9router/oc/muse-ember-1.1-free` | high | deepseek-flash-free:high → hy4-flash-free:high | **Assisted:** spawned workers stay free. `swarm` preset upgrades this to Helium-high. |
-| `plan` | `antigravity-cli/gemini-helium-xhigh` | xhigh | hydrogen-xhigh → muse-ember:xhigh | Rare, high-leverage. Native ACP only. |
-| `slow` | `antigravity-cli/gemini-helium-xhigh` | xhigh | hydrogen-xhigh → muse-ember:xhigh | Powers `reviewer`. Cross-family vs the Ember implementer (evaluator-optimizer pattern). |
-| `advisor` | `antigravity-cli/gemini-helium-high` | high | hydrogen-high → muse-ember:high | **Off by default.** Enable per-session (`/advisor on`, `--advisor`) or in `swarm` work; `reviewMode: agent-end`, interval 3 — every-turn advising burns a second quota stream. |
+| `default` | `antigravity-cli/gemini-helium` | xhigh | muse-ember-free:high | Main driver at max reasoning (native ACP login fixed 2026-12-20 via shim bridge). Per-model quota 429s degrade to Ember. |
+| `smol` | `9router/oc/muse-ember-1.1-free` | low | — | Frequent+narrow: scout/sonic/utility (two-model setup, see DECISIONS #11). |
+| `tiny` | `9router/oc/muse-ember-1.1-free` | minimal | — | Titles/background glue. Never subscription quota. |
+| `commit` | `9router/oc/muse-ember-1.1-free` | low | — | Commit messages. |
+| `memory` | `9router/oc/muse-ember-1.1-free` | low | — | Memory helpers (backend currently off). |
+| `widget` | `9router/oc/muse-ember-1.1-free` | minimal | — | Status widgets for background jobs. |
+| `task` | `antigravity-cli/gemini-helium` | high | muse-ember-free:high | Spawned workers run Helium-high; `swarm` preset raises to xhigh. |
+| `plan` | `antigravity-cli/gemini-helium` | xhigh | muse-ember:xhigh | Rare, high-leverage. Native ACP only. |
+| `slow` | `antigravity-cli/gemini-helium` | xhigh | muse-ember:xhigh | Powers `reviewer`. (Formerly cross-family vs Ember main; now same-family max reasoning per owner choice.) |
+| `advisor` | `antigravity-cli/gemini-helium` | high | muse-ember:high | **Off by default.** Enable per-session (`/advisor on`, `--advisor`) or in `swarm` work; `reviewMode: agent-end`, interval 3 — every-turn advising burns a second quota stream. |
 | `vision` | `9router/oc/muse-ember-1.1-free` | medium | nemotron-3.5-super-vl-free | Image-capable free model; screenshots never burn Gemini quota. |
 | `judge` | *(unset)* | — | — | A chat model in this role does not count as a judge; `prewalk.auto` stays `off` until a real judge-class provider is assigned. |
 
@@ -29,8 +29,8 @@ instead of erroring, and quota exhaustion cascades automatically.
 
 | Preset | What changes vs base | Use when |
 |---|---|---|
-| `assisted` (default) | = base table. Max 4 autonomous subagents, free-tier workers, one step-capped Helium reviewer allowed. | Everyday work. |
-| `swarm` | `default`+`task` → `antigravity-cli/gemini-helium-high`; fan-out >4 allowed; enable advisor manually (`/advisor on`). | Explicit opt-in: large audits, wide parallel exploration, multi-package edits. Never the startup default. |
+| `assisted` (default) | = base table: Helium main/task, Ember utility. Max 4 autonomous subagents. | Everyday work. |
+| `swarm` | `default`+`task` → Helium xhigh; fan-out >4 allowed; enable advisor manually (`/advisor on`). | Explicit opt-in: large audits, wide parallel exploration, multi-package edits. Never the startup default. |
 | `free` | All roles → `oc/*-free` (plan/slow = muse-ember:xhigh). Zero subscription burn. | Both subs low, or long unattended runs. |
 
 Switch: `omp --preset <name>` per run, or `/modelpreset switch <name>` in-session.
@@ -61,8 +61,8 @@ a DECISIONS.md note — never silently into a default role.
 
 ## OpenCode mirror
 
-- `model`: `9router/oc/muse-ember-1.1-free`; `small_model`: `9router/oc/deepseek-v4.1-flash-free`.
-- `explorer` subagent → `9router/oc/deepseek-v4.1-flash-free` (was `ag/gemini-3.8-flash-low` — purged proxy model).
+- `model`: `9router/oc/muse-ember-1.1-free`; `small_model`: `9router/oc/muse-ember-1.1-free`.
+- `explorer` subagent → `9router/oc/muse-ember-1.1-free` (two-model setup).
 - `gemini` subagent: shell-wrapper only (edit-denied), delegates to
   `scripts/agy-profile.sh sub-a -p … --output-format json`, must check `.status == SUCCESS`
   (soft-denied permission actions still exit 0), `--mode plan` unless edits explicitly requested,

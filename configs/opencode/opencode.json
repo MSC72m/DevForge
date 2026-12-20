@@ -1,37 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "provider": {
-    "avalai": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "AvalAI",
-      "options": {
-        "baseURL": "https://api.avalai.ir/v1"
-      },
-      "models": {
-        "deepseek-v4-pro": {
-          "name": "DeepSeek V4 Pro"
-        },
-        "glm-5.3-flash": {
-          "name": "GLM 5.3 Flash"
-        },
-        "gemini-3.6-flash": {
-          "name": "Gemini 3.6 Flash"
-        },
-        "kimi-k3": {
-          "name": "Kimi K3"
-        },
-        "grok-4.5": {
-          "name": "Grok 4.5"
-        },
-        "kimi-k2.7-code": {
-          "name": "Kimi K2.7 Code"
-        },
-        "minimax-m2.7": {
-          "name": "MiniMax M2.7"
-        }
-      },
-      "model": "avalai/gemini-3.6-flash"
-    },
     "9router": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "9Router (free tier)",
@@ -57,132 +26,6 @@
             "context": 1048576,
             "output": 270000
           }
-        },
-        "oc/deepseek-v4.1-flash-free": {
-          "name": "oc/deepseek-v4.1-flash-free",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
-        },
-        "oc/hy4-flash-free": {
-          "name": "oc/hy4-flash-free",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
-        "oc/mimo-v2.6-flash-free": {
-          "name": "oc/mimo-v2.6-flash-free",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
-        },
-        "oc/nemotron-3.5-super-vl-free": {
-          "name": "oc/nemotron-3.5-super-vl-free",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 131072
-          }
-        },
-        "oc/flint-v1.1-free": {
-          "name": "oc/flint-v1.1-free",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 262144
-          }
-        },
-        "oc/iceman-free": {
-          "name": "oc/iceman-free",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 262144,
-            "output": 131072
-          }
-        },
-        "oc/big-pickle": {
-          "name": "oc/big-pickle",
-          "attachment": false,
-          "reasoning": true,
-          "tool_call": true,
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 200000,
-            "output": 32000
-          }
         }
       }
     }
@@ -203,12 +46,12 @@
     }
   },
   "model": "9router/oc/muse-ember-1.1-free",
-  "small_model": "9router/oc/deepseek-v4.1-flash-free",
+  "small_model": "9router/oc/muse-ember-1.1-free",
   "agent": {
     "explorer": {
       "description": "Fast explorer subagent for codebase exploration",
       "mode": "subagent",
-      "model": "9router/oc/deepseek-v4.1-flash-free",
+      "model": "9router/oc/muse-ember-1.1-free",
       "permissions": [
         {
           "action": "edit",

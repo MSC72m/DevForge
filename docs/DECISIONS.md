@@ -89,6 +89,20 @@
     which was verified to carry prompt-cache reads (2,676/2,697 tokens on a
     repeated prefix). No ACP nesting needed for cache either.
 
+11. **Two-model setup: Gemini Helium + Muse Ember only (2026-12-20, supersedes
+    the Ember-main assignment in #2/#9).** Native `antigravity-cli` login fixed
+    via shim bridge, so the original shape is restored: `default`/`plan`/`slow`
+    = Helium xhigh (max reasoning), `task`/`advisor` = Helium high, and Ember
+    free for `smol`/`tiny`/`commit`/`memory`/`widget`/`vision` plus **all**
+    fallback chains. DeepSeek/HY4 flash fallbacks removed as unnecessary
+    (owner decision). `enabledModels` allowlist = exactly
+    `antigravity-cli/gemini-helium` + `9router/oc/muse-ember-1.1-free`;
+    `ultra` preset and other-model entries removed. OpenCode mirror trimmed
+    the same way (Ember only; Helium via the `gemini` wrapper/`agy1`).
+    Note: Helium has its own per-model quota — observed a 429
+    RESOURCE_EXHAUSTED on Sub-B at 20:16 on 2026-12-20, handled by the
+    Ember fallback chain.
+
 ## Standing guardrails (apply to all future changes)
 
 - Unmodified official `agy` binary only; tokens never copied into OMP/OpenCode/9Router.

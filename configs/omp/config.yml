@@ -3,102 +3,67 @@
 setupVersion: 3
 
 modelRoles:
-  default: 9router/oc/muse-ember-1.1-free:high
-  smol: 9router/oc/deepseek-v4.1-flash-free:low
-  tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
-  commit: 9router/oc/deepseek-v4.1-flash-free:low
-  memory: 9router/oc/deepseek-v4.1-flash-free:low
-  widget: 9router/oc/deepseek-v4.1-flash-free:minimal
-  task: 9router/oc/muse-ember-1.1-free:high
+  default: antigravity-cli/gemini-helium:xhigh
+  smol: 9router/oc/muse-ember-1.1-free:low
+  tiny: 9router/oc/muse-ember-1.1-free:minimal
+  commit: 9router/oc/muse-ember-1.1-free:low
+  memory: 9router/oc/muse-ember-1.1-free:low
+  widget: 9router/oc/muse-ember-1.1-free:minimal
+  task: antigravity-cli/gemini-helium:high
   vision: 9router/oc/muse-ember-1.1-free:medium
-  plan: antigravity-cli/gemini-helium-xhigh:xhigh
-  slow: antigravity-cli/gemini-helium-xhigh:xhigh
-  advisor: antigravity-cli/gemini-helium-high:high
+  plan: antigravity-cli/gemini-helium:xhigh
+  slow: antigravity-cli/gemini-helium:xhigh
+  advisor: antigravity-cli/gemini-helium:high
 
 modelPresets:
   assisted:
     modelRoles:
-      default: 9router/oc/muse-ember-1.1-free:high
-      smol: 9router/oc/deepseek-v4.1-flash-free:low
-      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
-      commit: 9router/oc/deepseek-v4.1-flash-free:low
-      memory: 9router/oc/deepseek-v4.1-flash-free:low
-      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
-      task: 9router/oc/muse-ember-1.1-free:high
+      default: antigravity-cli/gemini-helium:xhigh
+      smol: 9router/oc/muse-ember-1.1-free:low
+      tiny: 9router/oc/muse-ember-1.1-free:minimal
+      commit: 9router/oc/muse-ember-1.1-free:low
+      memory: 9router/oc/muse-ember-1.1-free:low
+      widget: 9router/oc/muse-ember-1.1-free:minimal
+      task: antigravity-cli/gemini-helium:high
       vision: 9router/oc/muse-ember-1.1-free:medium
-      plan: antigravity-cli/gemini-helium-xhigh:xhigh
-      slow: antigravity-cli/gemini-helium-xhigh:xhigh
-      advisor: antigravity-cli/gemini-helium-high:high
+      plan: antigravity-cli/gemini-helium:xhigh
+      slow: antigravity-cli/gemini-helium:xhigh
+      advisor: antigravity-cli/gemini-helium:high
     defaultThinkingLevel: high
   swarm:
     modelRoles:
-      default: antigravity-cli/gemini-helium-high:high
-      smol: 9router/oc/deepseek-v4.1-flash-free:low
-      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
-      commit: 9router/oc/deepseek-v4.1-flash-free:low
-      memory: 9router/oc/deepseek-v4.1-flash-free:low
-      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
-      task: antigravity-cli/gemini-helium-high:high
+      default: antigravity-cli/gemini-helium:xhigh
+      smol: 9router/oc/muse-ember-1.1-free:low
+      tiny: 9router/oc/muse-ember-1.1-free:minimal
+      commit: 9router/oc/muse-ember-1.1-free:low
+      memory: 9router/oc/muse-ember-1.1-free:low
+      widget: 9router/oc/muse-ember-1.1-free:minimal
+      task: antigravity-cli/gemini-helium:xhigh
       vision: 9router/oc/muse-ember-1.1-free:medium
-      plan: antigravity-cli/gemini-helium-xhigh:xhigh
-      slow: antigravity-cli/gemini-helium-xhigh:xhigh
-      advisor: antigravity-cli/gemini-helium-high:high
-    defaultThinkingLevel: high
-  ultra:
-    # Optional alternative strong route: native google-ai-ultra OAuth login in
-    # OMP (/login google-ai-ultra), no ACP/agy involved. Dormant until logged
-    # in; added 2026-12-20 after antigravity-cli ACP login proved broken on
-    # macOS (see RUNBOOK troubleshooting). Bench before adopting as default.
-    modelRoles:
-      default: 9router/oc/muse-ember-1.1-free:high
-      smol: 9router/oc/deepseek-v4.1-flash-free:low
-      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
-      commit: 9router/oc/deepseek-v4.1-flash-free:low
-      memory: 9router/oc/deepseek-v4.1-flash-free:low
-      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
-      task: 9router/oc/muse-ember-1.1-free:high
-      vision: 9router/oc/muse-ember-1.1-free:medium
-      plan: google-ai-ultra/gemini-4-neon:xhigh
-      slow: google-ai-ultra/gemini-4-neon:xhigh
-      advisor: google-ai-ultra/gemini-4-carbon:high
+      plan: antigravity-cli/gemini-helium:xhigh
+      slow: antigravity-cli/gemini-helium:xhigh
+      advisor: antigravity-cli/gemini-helium:high
     defaultThinkingLevel: high
   free:
     modelRoles:
       default: 9router/oc/muse-ember-1.1-free:high
-      smol: 9router/oc/deepseek-v4.1-flash-free:low
-      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
-      commit: 9router/oc/deepseek-v4.1-flash-free:low
-      memory: 9router/oc/deepseek-v4.1-flash-free:low
-      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
+      smol: 9router/oc/muse-ember-1.1-free:low
+      tiny: 9router/oc/muse-ember-1.1-free:minimal
+      commit: 9router/oc/muse-ember-1.1-free:low
+      memory: 9router/oc/muse-ember-1.1-free:low
+      widget: 9router/oc/muse-ember-1.1-free:minimal
       task: 9router/oc/muse-ember-1.1-free:high
       vision: 9router/oc/muse-ember-1.1-free:medium
       plan: 9router/oc/muse-ember-1.1-free:xhigh
       slow: 9router/oc/muse-ember-1.1-free:xhigh
-      advisor: 9router/oc/deepseek-v4.1-flash-free:high
+      advisor: 9router/oc/muse-ember-1.1-free:high
     defaultThinkingLevel: high
 
 # Only free-tier + native antigravity-cli models may ever be selected.
 # (9router ag/* and kc/* proxy models are intentionally absent — see docs/ARCHITECTURE.md)
 enabledModels:
+  - antigravity-cli/gemini-helium
   - 9router/oc/muse-ember-1.1-free
-  - 9router/oc/deepseek-v4.1-flash-free
-  - 9router/oc/hy4-flash-free
-  - 9router/oc/mimo-v2.6-flash-free
-  - 9router/oc/nemotron-3.5-super-vl-free
-  - 9router/oc/flint-v1.1-free
-  - antigravity-cli/gemini-helium-low
-  - antigravity-cli/gemini-helium-medium
-  - antigravity-cli/gemini-helium-high
-  - antigravity-cli/gemini-helium-xhigh
-  - antigravity-cli/gemini-4-hydrogen-low
-  - antigravity-cli/gemini-4-hydrogen-medium
-  - antigravity-cli/gemini-4-hydrogen-high
-  - antigravity-cli/gemini-4-hydrogen-xhigh
-  - antigravity-cli/gemini-4-carbon
-  - google-ai-ultra/gemini-4-neon
-  - google-ai-ultra/gemini-4-carbon
-  - google-ai-ultra/gemini-4-hydrogen
-  - google-ai-ultra/gemini-4-helium
 
 retry:
   enabled: true
@@ -107,39 +72,19 @@ retry:
   fallbackRevertPolicy: cooldown-expiry
   fallbackChains:
     default:
-      - 9router/oc/hy4-flash-free:high
-      - 9router/oc/deepseek-v4.1-flash-free:high
-    smol:
-      - 9router/oc/hy4-flash-free:low
-      - 9router/oc/mimo-v2.6-flash-free:low
-    tiny:
-      - 9router/oc/hy4-flash-free:low
-    commit:
-      - 9router/oc/hy4-flash-free:low
-    memory:
-      - 9router/oc/hy4-flash-free:low
-    widget:
-      - 9router/oc/hy4-flash-free:minimal
+      - 9router/oc/muse-ember-1.1-free:high
     task:
-      - 9router/oc/deepseek-v4.1-flash-free:high
-      - 9router/oc/hy4-flash-free:high
-    vision:
-      - 9router/oc/nemotron-3.5-super-vl-free:medium
-      - 9router/oc/hy4-flash-free:medium
+      - 9router/oc/muse-ember-1.1-free:high
     plan:
-      - antigravity-cli/gemini-4-hydrogen-xhigh:xhigh
       - 9router/oc/muse-ember-1.1-free:xhigh
     slow:
-      - antigravity-cli/gemini-4-hydrogen-xhigh:xhigh
       - 9router/oc/muse-ember-1.1-free:xhigh
     advisor:
-      - antigravity-cli/gemini-4-hydrogen-high:high
       - 9router/oc/muse-ember-1.1-free:high
+    vision:
+      - 9router/oc/muse-ember-1.1-free:medium
     "antigravity-cli/*":
       - 9router/oc/muse-ember-1.1-free:high
-    "google-ai-ultra/*":
-      - 9router/oc/muse-ember-1.1-free:high
-
 advisor:
   enabled: false
   reviewMode: agent-end
