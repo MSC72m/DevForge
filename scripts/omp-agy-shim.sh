@@ -104,9 +104,23 @@ if [ "${IS_LOGIN}" = "1" ] && [ -n "${APPDATA}" ]; then
     elif [ -f "${HOME}${APPDATA}/antigravity-oauth-token-unified" ]; then
       cp "${HOME}${APPDATA}/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
     else
-      # agy stored via framework keychain; export that entry (no output to stdout/stderr).
+      # agy stored via framework keychain. The entry value is
+      # "go-keyring-base64:<b64-encoded JSON>" — decode it to the JSON OMP
+      # parses ({token:{access_token,refresh_token,expiry},auth_method,...}).
+      # Secret flows pipe->python->file only; never printed.
       umask 077
-      /usr/bin/security find-generic-password -s gemini -a antigravity -w > "${LEGACY}" 2>/dev/null || rm -f "${LEGACY}"
+      /usr/bin/security find-generic-password -s gemini -a antigravity -w 2>/dev/null | python3 -c '
+import sys, base64
+raw = sys.stdin.read().strip()
+if raw.startswith("go-keyring-base64:"):
+    raw = base64.b64decode(raw.split(":", 1)[1]).decode("utf-8", "replace")
+sys.stdout.write(raw)
+' > "${LEGACY}" || rm -f "${LEGACY}"
+      # Guard: keep only if it looks like the expected JSON credential.
+      case "$(head -c 1 "${LEGACY}" 2>/dev/null)" in
+        "{") ;;
+        *) rm -f "${LEGACY}" ;;
+      esac
       chmod 600 "${LEGACY}" 2>/dev/null || true
     fi
   fi
