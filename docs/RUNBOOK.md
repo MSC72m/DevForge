@@ -101,6 +101,36 @@ Then record the Helium bench in `docs/MODEL-ROLES.md` (Benchmark log):
 | Both subs low | `omp --preset free` until an `agy usage` reset time passes |
 | Mechanical bulk edits / data collection | Ask for `sonic` subagents (free `smol` route, step-capped) |
 
+## Adding an OpenAI integration (optional — none assigned by default)
+
+Pick one route (see `ARCHITECTURE.md` → "OpenAI specifically"):
+
+**A. Native Codex subscription (preferred if you have ChatGPT/Codex):**
+```bash
+omp login openai-codex        # browser/device OAuth, OMP-managed token
+omp models openai-codex       # verify the roster appears
+```
+
+**B. API key (pay-per-token):**
+```bash
+omp login openai              # paste an OpenAI API key
+# or: export OPENAI_API_KEY=… in ~/.omp/agent/.env (never commit keys)
+omp models openai             # verify
+```
+
+**C. Via 9Router (own API key connected in the dashboard):**
+1. Open <http://127.0.0.1:20128>, connect your OpenAI provider **with your own
+   API key** (not a pooled subscription token).
+2. `curl -s http://127.0.0.1:20128/v1/models | grep -o 'kc/openai/[^"]*'` —
+   confirm the model ids.
+3. Add the exact ids to `enabledModels` + a role/preset in
+   `configs/omp/config.yml`, run `./scripts/sync-configs.sh`, bench
+   (`omp bench openai-codex/<model> …` as applicable), record in
+   `docs/MODEL-ROLES.md`, commit.
+
+In all cases: run `./scripts/verify.sh` afterwards; roles only change via
+`configs/omp/config.yml` in this repo, never by editing live files.
+
 ## Secret rotation (one-time, outstanding)
 
 Status: history was rewritten and force-pushed clean on 2026-12-20 (verified

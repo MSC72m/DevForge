@@ -45,6 +45,17 @@ Switch: `omp --preset <name>` per run, or `/modelpreset switch <name>` in-sessio
 | `reviewer` | `@slow` | read/search/shell/LSP, no edits | Structured verdict output (correctness enum + P0–P3 findings). |
 | `security-reviewer` | `@slow` (pinned 2026-12-20; was session-inherit) | read/search/LSP only | Evidence-backed vuln discovery with CWE/severity schema. |
 
+## Optional integrations — documented, not assigned
+
+| Route | Status | If added, first candidate role |
+|---|---|---|
+| `openai-codex/*` (native OAuth) | Not logged in | `advisor` or `slow` (third-family reviewer; multi-model review research shows disjoint bug coverage beats same-family second passes) |
+| `openai/*` (API key) | No key configured | `slow` (reasoning) — pay-per-token, bench against Helium first |
+| `9router/kc/openai/*` (`gpt-4.1`, `o3`) | Catalog-visible, deliberately excluded by `enabledModels` | Only after verifying own-API-key backing in the 9Router dashboard (see ARCHITECTURE.md); then `o3` → `slow` candidate |
+
+Rule: any newly added route enters via bench + a Benchmark-log entry here and
+a DECISIONS.md note — never silently into a default role.
+
 ## OpenCode mirror
 
 - `model`: `9router/oc/muse-ember-1.1-free`; `small_model`: `9router/oc/deepseek-v4.1-flash-free`.

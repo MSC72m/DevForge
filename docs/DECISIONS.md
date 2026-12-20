@@ -63,6 +63,14 @@
    longer provides, and their load failures wedged `omp update`/`config`.
    `ponytail` and `impeccable` extensions kept (load cleanly).
 
+8. **OpenAI integration documented as optional, unassigned (2026-12-20).**
+   Routes: native `openai-codex` OAuth (preferred), direct `openai` API key,
+   or 9Router `kc/openai/*` **only** when backed by the owner's own API key in
+   the 9Router dashboard. The `kc/openai/*` models stay excluded from
+   `enabledModels` until that backing is verified — pooled-subscription proxy
+   tokens are the same risk class as Antigravity `ag/*`. No OpenAI model holds
+   a role until benched and recorded in `MODEL-ROLES.md`.
+
 ## Standing guardrails (apply to all future changes)
 
 - Unmodified official `agy` binary only; tokens never copied into OMP/OpenCode/9Router.

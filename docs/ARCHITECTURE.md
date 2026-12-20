@@ -26,6 +26,38 @@ Pi, Claude Code, Codex. **DevForge is the source of truth**; live dirs are gener
 | Google AI Ultra plan (3rd-party allowance) | `google-ai-ultra` (OMP) | Separate monthly plan allowance | Optional, only if the account is eligible; never required |
 | Direct API key | `google` / Vertex | Per-token | Not used by default |
 
+## Integration types (how each provider class connects)
+
+| Type | Examples in OMP | How it authenticates | Compliance posture |
+|---|---|---|---|
+| **Native harness (ACP)** | `antigravity-cli` | Official `agy acp` subprocess, its own OAuth login | Allowed — harness does the agent work (see boundary below) |
+| **Subscription OAuth, direct** | `openai-codex`, `google-ai-ultra`, `github-copilot`, `cursor`, `kiro`, `qwen-portal` | Provider's own `/login <id>` browser/device OAuth, token stored by OMP | Supported provider route — token stays inside the designated client |
+| **API key, direct** | `openai`, `google`, `anthropic`, `deepseek`, `xai`, … | `OPENAI_API_KEY` etc. or `/login` key paste | Pay-per-token; always allowed; key never needs a harness |
+| **Gateway with your own keys** | `9router` (this setup), LiteLLM, OpenRouter, Bifrost, AvalAI (configured), `opencode-go/zen` | Gateway base URL + key you own (9Router dashboard can hold your provider API keys) | Allowed when the gateway serves *your* keys/accounts; models appear as `<gateway>/<model>` |
+| **Local** | `ollama`, `lm-studio`, `llama.cpp`, `apple/on-device` | Local runtime, no account | No quota, no ToS surface; quality ceiling is hardware |
+
+### OpenAI specifically (documented, not currently assigned)
+
+Three viable routes, in preference order for this setup:
+
+1. **Native `openai-codex`** — `omp login openai-codex` (ChatGPT/Codex
+   subscription OAuth, OMP-managed). Currently **not logged in** on this
+   machine (`omp models openai-codex` = no models). If added, natural slot:
+   cross-family `reviewer`/`advisor` alternative to Helium.
+2. **Direct `openai` API key** — `OPENAI_API_KEY` env or `/login openai`,
+   pay-per-token. No subscription entanglement at all.
+3. **Via 9Router** — the local 9Router catalog exposes
+   `kc/openai/gpt-4.1` and `kc/openai/o3`. These are **intentionally absent**
+   from `enabledModels` today (DECISIONS #4): re-add them only after verifying
+   in the 9Router dashboard that they are backed by **your own OpenAI API
+   key** connected there. If they were backed by a pooled ChatGPT/Codex OAuth
+   token routed through the proxy, that is the same raw-proxy risk class as
+   Antigravity `ag/*` models. If re-added, bench first and record in
+   `MODEL-ROLES.md` — `o3` would be the `slow`/advisor-shaped candidate.
+
+No OpenAI route is assigned to any role by default; the free tier + native
+Antigravity cover current needs at zero marginal cost.
+
 ## The native-only boundary (Google Antigravity Terms §6, revised Dec 2026)
 
 Permitted: running the **unmodified** `agy` harness through supported interfaces —

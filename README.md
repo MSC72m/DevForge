@@ -74,7 +74,7 @@ cd ~/code/DevForge
 
 Full design, decisions, and operations:
 
-- `docs/ARCHITECTURE.md` — topology, provider routes, native-only compliance boundary
+- `docs/ARCHITECTURE.md` — topology, provider routes, integration types (native ACP / subscription OAuth / API key / gateway incl. OpenAI via 9Router / local), native-only compliance boundary
 - `docs/DECISIONS.md` — dated decisions (isolated HOMEs, quota-first default, assisted ≤4 subagents, 9Router free-fallback-only, skills prune)
 - `docs/MODEL-ROLES.md` — canonical role→model→effort→fallback table and presets (`assisted`/`swarm`/`free`)
 - `docs/RUNBOOK.md` — setup, quota-hit procedure, troubleshooting
