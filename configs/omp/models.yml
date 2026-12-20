@@ -12,3 +12,20 @@ providers:
     compat:
       supportsLongPromptCacheRetention: true
       supportsUsageInStreaming: true
+    # Without declared lifetimes OMP assumes 5 min for every tier (status-line
+    # cache marker + idle compaction count from that). The free pool upstream
+    # does serve cache reads well beyond first contact (verified 2026-12-20:
+    # 14,452 cacheRead vs 38 input tokens), so declare the long tier.
+    modelOverrides:
+      oc/muse-ember-1.1-free:
+        promptCache: { short: 300, long: 3600 }
+      oc/deepseek-v4.1-flash-free:
+        promptCache: { short: 300, long: 3600 }
+      oc/hy4-flash-free:
+        promptCache: { short: 300, long: 3600 }
+      oc/mimo-v2.6-flash-free:
+        promptCache: { short: 300, long: 3600 }
+      oc/nemotron-3.5-super-vl-free:
+        promptCache: { short: 300, long: 3600 }
+      oc/flint-v1.1-free:
+        promptCache: { short: 300, long: 3600 }

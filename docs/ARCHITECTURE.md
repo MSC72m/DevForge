@@ -89,6 +89,10 @@ documented for completeness and stays dormant. The active free route is the
 Free-tier chat models officially require the OpenCode client; 9Router is
 what bridges them into OMP. The binding constraint on this route is the
 free pool's usage limit (observed 429 with ~1h reset), not cache.
+OMP-side, the free models declare `promptCache: {short: 300, long: 3600}`
+in `configs/omp/models.yml` — without declared lifetimes OMP assumes a
+5-minute TTL for every tier (cache marker + idle compaction key off it),
+which understates upstream retention on this route.
 
 ## The native-only boundary (Google Antigravity Terms §6, revised Dec 2026)
 
