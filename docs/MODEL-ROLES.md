@@ -53,6 +53,9 @@ Switch: `omp --preset <name>` per run, or `/modelpreset switch <name>` in-sessio
 | `openai/*` (API key) | No key configured | `slow` (reasoning) — pay-per-token, bench against Helium first |
 | `9router/kc/openai/*` (`gpt-4.1`, `o3`) | Catalog-visible, deliberately excluded by `enabledModels` | Only after verifying own-API-key backing in the 9Router dashboard (see ARCHITECTURE.md); then `o3` → `slow` candidate |
 
+| `opencode-go/deepseek-v4.1-flash`, `opencode-go/glm-5.3` | No key configured | `smol`/`slow` candidates with real prompt-cache reads (see ARCHITECTURE Go/Zen) |
+| `opencode-zen/claude-sonnet-5-5` (Console pay-per-use) | No key configured | `advisor` candidate (cross-family, cached-read pricing) |
+
 Rule: any newly added route enters via bench + a Benchmark-log entry here and
 a DECISIONS.md note — never silently into a default role.
 

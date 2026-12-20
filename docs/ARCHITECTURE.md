@@ -58,6 +58,32 @@ Three viable routes, in preference order for this setup:
 No OpenAI route is assigned to any role by default; the free tier + native
 Antigravity cover current needs at zero marginal cost.
 
+### OpenCode Go / Zen in OMP (direct gateway — the cache-benefit route)
+
+OMP ships built-in `opencode-go` and `opencode-zen` providers (same
+`OPENCODE_API_KEY` works for both; paste it via `/login opencode-go` or put it
+in the untracked `~/.omp/agent/.env`):
+
+- **Go** ($10/mo subscription, $40 Plus): curated open-weight catalog
+  (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiMo, Qwen, Muse Ember 1.1…)
+  drawing on a shared dollar allowance windowed 5h/weekly/monthly.
+- **Zen/Console** (pay-per-use prepaid credits): full tested catalog incl.
+  Claude, GPT, Gemini frontier models, billed per token.
+- **Prompt-cache benefit is real on the paid routes:** Console price lists
+  cached-read tokens at roughly 5–10% of the input price (e.g. Sonnet-class
+  $0.10 vs $2.00 per 1M), and OMP already sends long cache-retention hints
+  (`providers.cacheRetention: long`). On the current **free** route via
+  9Router the same caching exists in the usage records (`cache_read`
+  tokens observed) but is moot — free is already $0, benefit is latency only.
+
+**Not ACP:** OpenCode exposes an `acp` server command, but that makes OpenCode
+the *agent* inside an editor — nesting it inside OMP would stack two agent
+loops (double system prompts, double tool layers, double cost). The direct
+gateway providers above give OMP the same models + cache with one loop.
+Status 2026-12-20: no OpenCode key configured on this machine (checked env,
+OMP `.env`, OC auth store); dormant until a key is added. See RUNBOOK
+"OpenCode Go/Zen in OMP".
+
 ## The native-only boundary (Google Antigravity Terms §6, revised Dec 2026)
 
 Permitted: running the **unmodified** `agy` harness through supported interfaces —

@@ -78,6 +78,13 @@
    link or `omp join`; control links are treated as passwords (view-only for
    observers). See RUNBOOK "Remote work".
 
+10. **OpenCode Go/Zen via direct gateway providers, not ACP (2026-12-20).**
+    OMP's built-in `opencode-go` / `opencode-zen` providers (one
+    `OPENCODE_API_KEY`) are the supported way to get OpenCode models + prompt
+    cache inside OMP. OpenCode's `acp` server is for editors hosting OpenCode
+    as the agent; nesting it inside OMP stacks two agent loops — avoided.
+    No key is configured yet; routes stay dormant until added + benched.
+
 ## Standing guardrails (apply to all future changes)
 
 - Unmodified official `agy` binary only; tokens never copied into OMP/OpenCode/9Router.

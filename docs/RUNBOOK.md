@@ -169,6 +169,25 @@ omp models openai             # verify
 In all cases: run `./scripts/verify.sh` afterwards; roles only change via
 `configs/omp/config.yml` in this repo, never by editing live files.
 
+## OpenCode Go/Zen in OMP (optional — prompt-cache benefit route)
+
+Direct API providers, **not** ACP (see ARCHITECTURE "OpenCode Go/Zen"):
+
+1. Get a key: subscribe to Go ($10/mo) or top up Console credits at
+   <https://opencode.ai/console>, then copy the API key.
+2. In OMP: `/login opencode-go` (or `opencode-zen`) and paste the key —
+   OMP stores it in its credential store. Alternative: put
+   `OPENCODE_API_KEY=…` in the untracked `~/.omp/agent/.env`.
+3. Verify: `omp models opencode-go` (or `opencode-zen`) lists models, and
+   `omp usage` shows the account.
+4. Bench + cache-check before assigning roles:
+   `omp bench opencode-go/deepseek-v4.1-flash 9router/oc/deepseek-v4.1-flash-free --runs 3 --profile chat`,
+   then run one `omp -p --preset free …` style session on the new provider
+   and confirm `cache_read` tokens appear in usage (status line / `omp usage`).
+5. Only then add exact model ids from step 3 to `enabledModels` + a preset in
+   `configs/omp/config.yml`, `./scripts/sync-configs.sh`, record bench results
+   in `docs/MODEL-ROLES.md`, commit.
+
 ## Secret rotation (one-time, outstanding)
 
 Status: history was rewritten and force-pushed clean on 2026-12-20 (verified
