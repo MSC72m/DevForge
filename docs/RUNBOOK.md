@@ -226,11 +226,17 @@ months, so **rotation is still required** — assume it was copied.
   subdirs whose absence caused "summary store open failed". Verify:
   `omp token antigravity-cli --list` shows an account and
   `omp models antigravity-cli` lists Helium.
-  **Status 2026-12-20: still failing after the shim** (summary-store fixed,
-  OAuth succeeds, but agy 1.6.1's ACP flow writes only to the framework
-  keychain — PATH stubs don't intercept it — and OMP harvests no account).
-  Treat the ACP route as blocked on macOS pending an OMP/agy fix and use an
-  alternative below instead of retrying. Afterwards restore the main
+  **Status 2026-12-20 (root cause confirmed):** OMP harvests
+  `<login>/antigravity-cli/antigravity-oauth-token` and parses it as JSON
+  (`{token:{access_token,refresh_token,expiry}, auth_method:"consumer"}`) —
+  the unified format under the legacy filename. agy 1.6.1's ACP login writes
+  no file at all (framework keychain only; PATH stubs don't intercept it),
+  while its interactive flow writes `antigravity-oauth-token-unified`.
+  Shim v3 therefore bridges `--login` runs: after the real agy exits, it
+  exports the just-written credential (unified file if present, else the
+  `gemini/antigravity` keychain entry, never printed) to the legacy filename
+  OMP expects. Retry with `PI_AGY_PATH=~/code/DevForge/scripts/omp-agy-shim.sh omp`;
+  if it still fails, fall back to the alternatives below. Afterwards restore the main
   CLI account if needed: run bare `agy`, `/logout`, exit, run `agy` again
   and sign in with the main subscription (isolated `agy1`/`agy2` profiles
   are unaffected — they use file tokens).

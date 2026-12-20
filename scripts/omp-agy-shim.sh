@@ -70,4 +70,47 @@ STUB
 chmod +x "${SHIM_BIN}/security" 2>/dev/null || true
 export PATH="${SHIM_BIN}:${PATH}"
 
+# --- Login harvest bridge ----------------------------------------------------
+# OMP spawns `agy acp --login --gemini-dir <tmp> --app-data-dir <tmp>/antigravity-cli`
+# and afterwards reads <appDataDir>/antigravity-oauth-token, parsing it as JSON
+# ({token:{access_token,refresh_token,expiry}, auth_method:"consumer", ...}) —
+# the unified format under the legacy filename. agy 1.6.1's ACP login instead
+# writes only to the macOS keychain (framework SecItem, HOME-independent), so
+# OMP finds no file and reports no account. For --login invocations only: run
+# the real agy (stdio inherited, OMP still parses the auth URL), then export
+# the just-written credential to the file OMP expects — preferring an existing
+# unified file, else the keychain entry. Secret values are never printed.
+IS_LOGIN=0
+APPDATA=""
+prev=""
+for arg in "$@"; do
+  case "${arg}" in
+    --login) IS_LOGIN=1 ;;
+    --app-data-dir=*|--app_data_dir=*) APPDATA="${arg#*=}" ;;
+  esac
+  if [ "${prev}" = "--app-data-dir" ] || [ "${prev}" = "--app_data_dir" ]; then
+    APPDATA="${arg}"
+  fi
+  prev="${arg}"
+done
+
+if [ "${IS_LOGIN}" = "1" ] && [ -n "${APPDATA}" ]; then
+  "${REAL_AGY}" "$@"
+  RC=$?
+  LEGACY="${APPDATA}/antigravity-oauth-token"
+  if [ ${RC} -eq 0 ] && [ ! -f "${LEGACY}" ]; then
+    if [ -f "${APPDATA}/antigravity-oauth-token-unified" ]; then
+      cp "${APPDATA}/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
+    elif [ -f "${HOME}${APPDATA}/antigravity-oauth-token-unified" ]; then
+      cp "${HOME}${APPDATA}/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
+    else
+      # agy stored via framework keychain; export that entry (no output to stdout/stderr).
+      umask 077
+      /usr/bin/security find-generic-password -s gemini -a antigravity -w > "${LEGACY}" 2>/dev/null || rm -f "${LEGACY}"
+      chmod 600 "${LEGACY}" 2>/dev/null || true
+    fi
+  fi
+  exit ${RC}
+fi
+
 exec "${REAL_AGY}" "$@"
