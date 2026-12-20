@@ -8,227 +8,180 @@
         "baseURL": "https://api.avalai.ir/v1"
       },
       "models": {
-  "deepseek-v4-pro": {
-    "name": "DeepSeek V4 Pro"
-  },
-  "glm-5.3-flash": {
-    "name": "GLM 5.3 Flash"
-  },
-  "gemini-3.6-flash": {
-    "name": "Gemini 3.6 Flash"
-  },
-  "kimi-k3": {
-    "name": "Kimi K3"
-  },
-  "grok-4.5": {
-    "name": "Grok 4.5"
-  },
-  "kimi-k2.7-code": {
-    "name": "Kimi K2.7 Code"
-  },
-  "minimax-m2.7": {
-    "name": "MiniMax M2.7"
-  }
-},
-"model": "avalai/gemini-3.6-flash"
+        "deepseek-v4-pro": {
+          "name": "DeepSeek V4 Pro"
+        },
+        "glm-5.3-flash": {
+          "name": "GLM 5.3 Flash"
+        },
+        "gemini-3.6-flash": {
+          "name": "Gemini 3.6 Flash"
+        },
+        "kimi-k3": {
+          "name": "Kimi K3"
+        },
+        "grok-4.5": {
+          "name": "Grok 4.5"
+        },
+        "kimi-k2.7-code": {
+          "name": "Kimi K2.7 Code"
+        },
+        "minimax-m2.7": {
+          "name": "MiniMax M2.7"
+        }
+      },
+      "model": "avalai/gemini-3.6-flash"
     },
     "9router": {
       "npm": "@ai-sdk/openai-compatible",
+      "name": "9Router (free tier)",
       "options": {
         "baseURL": "http://127.0.0.1:20128/v1",
         "apiKey": "__NINE_ROUTER_API_KEY__"
       },
       "models": {
-        "gh/gemini-3.1-pro-preview": {
-          "name": "gh/gemini-3.1-pro-preview",
+        "oc/muse-ember-1.1-free": {
+          "name": "oc/muse-ember-1.1-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 270000
           }
         },
-        "kc/deepseek/deepseek-chat": {
-          "name": "kc/deepseek/deepseek-chat",
+        "oc/deepseek-v4.1-flash-free": {
+          "name": "oc/deepseek-v4.1-flash-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
           }
         },
-        "kc/deepseek/deepseek-reasoner": {
-          "name": "kc/deepseek/deepseek-reasoner",
+        "oc/hy4-flash-free": {
+          "name": "oc/hy4-flash-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
           }
         },
-        "kc/google/gemini-2.5-flash": {
-          "name": "kc/google/gemini-2.5-flash",
+        "oc/mimo-v2.6-flash-free": {
+          "name": "oc/mimo-v2.6-flash-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
           }
         },
-        "mmf/mimo-auto": {
-          "name": "mmf/mimo-auto",
+        "oc/nemotron-3.5-super-vl-free": {
+          "name": "oc/nemotron-3.5-super-vl-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 131072
           }
         },
-        "glm/glm-5.2": {
-          "name": "glm/glm-5.2",
+        "oc/flint-v1.1-free": {
+          "name": "oc/flint-v1.1-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 262144
           }
         },
-        "gh/claude-haiku-4.5": {
-          "name": "gh/claude-haiku-4.5",
+        "oc/iceman-free": {
+          "name": "oc/iceman-free",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 131072
           }
         },
-        "gh/gpt-5.2-codex": {
-          "name": "gh/gpt-5.2-codex",
+        "oc/big-pickle": {
+          "name": "oc/big-pickle",
+          "attachment": false,
+          "reasoning": true,
+          "tool_call": true,
           "modalities": {
             "input": [
-              "text",
-              "image"
+              "text"
             ],
             "output": [
               "text"
             ]
-          }
-        },
-        "gh/gpt-5.4-mini": {
-          "name": "gh/gpt-5.4-mini",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "gh/oswe-vscode-prime": {
-          "name": "gh/oswe-vscode-prime",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "gh/grok-code-fast-1": {
-          "name": "gh/grok-code-fast-1",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "ag/claude-sonnet-4-6": {
-          "name": "ag/claude-sonnet-4-6",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "ag/gemini-3-flash": {
-          "name": "ag/gemini-3-flash",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "ag/gemini-3.5-flash-extra-low": {
-          "name": "ag/gemini-3.5-flash-extra-low",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "ag/gemini-3.1-pro-low": {
-          "name": "ag/gemini-3.1-pro-low",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
-          }
-        },
-        "ag/gemini-3-flash-agent": {
-          "name": "ag/gemini-3-flash-agent",
-          "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 32000
           }
         }
       }
@@ -249,12 +202,48 @@
       }
     }
   },
-  "model": "9router/gh/gemini-3.1-pro-preview",
+  "model": "9router/oc/muse-ember-1.1-free",
+  "small_model": "9router/oc/deepseek-v4.1-flash-free",
   "agent": {
     "explorer": {
       "description": "Fast explorer subagent for codebase exploration",
       "mode": "subagent",
-      "model": "9router/ag/gemini-3.5-flash-low"
+      "model": "9router/oc/deepseek-v4.1-flash-free",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "gemini": {
+      "description": "Delegate one task to the native Antigravity CLI (agy) under isolated-HOME profile sub-a, via DevForge scripts/agy-profile.sh. Use for a second-family opinion, plan-mode exploration, or Helium-strength reasoning. Read-only unless the user explicitly asked Antigravity to edit.",
+      "mode": "subagent",
+      "model": "9router/oc/muse-ember-1.1-free",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*/agy-profile.sh *",
+          "effect": "allow"
+        }
+      ],
+      "system": "You delegate to the official Antigravity CLI via shell. Run: ~/code/DevForge/scripts/agy-profile.sh sub-a -p \"<self-contained task>\" --mode plan --output-format json --print-timeout 10m (drop --mode plan only if the user explicitly asked Antigravity to make edits; never add --dangerously-skip-permissions unless the user explicitly asked for it). Parse the JSON envelope: if status is not SUCCESS, report the error field verbatim and stop. On success, return the response field, plus conversation_id and usage totals. Follow-ups: reuse --conversation <id>. Never copy tokens, never switch profiles to chase quota, never run bare `agy` (profile wrapper only)."
     }
   }
 }

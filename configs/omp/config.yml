@@ -1,0 +1,181 @@
+# OMP global config — canonical (apply via scripts/sync-configs.sh)
+# Display/statusline/theme values carried over from the pre-rebuild live config.
+setupVersion: 3
+
+modelRoles:
+  default: 9router/oc/muse-ember-1.1-free:high
+  smol: 9router/oc/deepseek-v4.1-flash-free:low
+  tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
+  commit: 9router/oc/deepseek-v4.1-flash-free:low
+  memory: 9router/oc/deepseek-v4.1-flash-free:low
+  widget: 9router/oc/deepseek-v4.1-flash-free:minimal
+  task: 9router/oc/muse-ember-1.1-free:high
+  vision: 9router/oc/muse-ember-1.1-free:medium
+  plan: antigravity-cli/gemini-helium-xhigh:xhigh
+  slow: antigravity-cli/gemini-helium-xhigh:xhigh
+  advisor: antigravity-cli/gemini-helium-high:high
+
+modelPresets:
+  assisted:
+    modelRoles:
+      default: 9router/oc/muse-ember-1.1-free:high
+      smol: 9router/oc/deepseek-v4.1-flash-free:low
+      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
+      commit: 9router/oc/deepseek-v4.1-flash-free:low
+      memory: 9router/oc/deepseek-v4.1-flash-free:low
+      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
+      task: 9router/oc/muse-ember-1.1-free:high
+      vision: 9router/oc/muse-ember-1.1-free:medium
+      plan: antigravity-cli/gemini-helium-xhigh:xhigh
+      slow: antigravity-cli/gemini-helium-xhigh:xhigh
+      advisor: antigravity-cli/gemini-helium-high:high
+    defaultThinkingLevel: high
+  swarm:
+    modelRoles:
+      default: antigravity-cli/gemini-helium-high:high
+      smol: 9router/oc/deepseek-v4.1-flash-free:low
+      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
+      commit: 9router/oc/deepseek-v4.1-flash-free:low
+      memory: 9router/oc/deepseek-v4.1-flash-free:low
+      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
+      task: antigravity-cli/gemini-helium-high:high
+      vision: 9router/oc/muse-ember-1.1-free:medium
+      plan: antigravity-cli/gemini-helium-xhigh:xhigh
+      slow: antigravity-cli/gemini-helium-xhigh:xhigh
+      advisor: antigravity-cli/gemini-helium-high:high
+    defaultThinkingLevel: high
+  free:
+    modelRoles:
+      default: 9router/oc/muse-ember-1.1-free:high
+      smol: 9router/oc/deepseek-v4.1-flash-free:low
+      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
+      commit: 9router/oc/deepseek-v4.1-flash-free:low
+      memory: 9router/oc/deepseek-v4.1-flash-free:low
+      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
+      task: 9router/oc/muse-ember-1.1-free:high
+      vision: 9router/oc/muse-ember-1.1-free:medium
+      plan: 9router/oc/muse-ember-1.1-free:xhigh
+      slow: 9router/oc/muse-ember-1.1-free:xhigh
+      advisor: 9router/oc/deepseek-v4.1-flash-free:high
+    defaultThinkingLevel: high
+
+# Only free-tier + native antigravity-cli models may ever be selected.
+# (9router ag/* and kc/* proxy models are intentionally absent — see docs/ARCHITECTURE.md)
+enabledModels:
+  - 9router/oc/muse-ember-1.1-free
+  - 9router/oc/deepseek-v4.1-flash-free
+  - 9router/oc/hy4-flash-free
+  - 9router/oc/mimo-v2.6-flash-free
+  - 9router/oc/nemotron-3.5-super-vl-free
+  - 9router/oc/flint-v1.1-free
+  - antigravity-cli/gemini-helium-low
+  - antigravity-cli/gemini-helium-medium
+  - antigravity-cli/gemini-helium-high
+  - antigravity-cli/gemini-helium-xhigh
+  - antigravity-cli/gemini-4-hydrogen-low
+  - antigravity-cli/gemini-4-hydrogen-medium
+  - antigravity-cli/gemini-4-hydrogen-high
+  - antigravity-cli/gemini-4-hydrogen-xhigh
+  - antigravity-cli/gemini-4-carbon
+
+retry:
+  enabled: true
+  modelFallback: true
+  fallbackOn: any
+  fallbackRevertPolicy: cooldown-expiry
+  fallbackChains:
+    default:
+      - 9router/oc/hy4-flash-free:high
+      - 9router/oc/deepseek-v4.1-flash-free:high
+    smol:
+      - 9router/oc/hy4-flash-free:low
+      - 9router/oc/mimo-v2.6-flash-free:low
+    tiny:
+      - 9router/oc/hy4-flash-free:low
+    commit:
+      - 9router/oc/hy4-flash-free:low
+    memory:
+      - 9router/oc/hy4-flash-free:low
+    widget:
+      - 9router/oc/hy4-flash-free:minimal
+    task:
+      - 9router/oc/deepseek-v4.1-flash-free:high
+      - 9router/oc/hy4-flash-free:high
+    vision:
+      - 9router/oc/nemotron-3.5-super-vl-free:medium
+      - 9router/oc/hy4-flash-free:medium
+    plan:
+      - antigravity-cli/gemini-4-hydrogen-xhigh:xhigh
+      - 9router/oc/muse-ember-1.1-free:xhigh
+    slow:
+      - antigravity-cli/gemini-4-hydrogen-xhigh:xhigh
+      - 9router/oc/muse-ember-1.1-free:xhigh
+    advisor:
+      - antigravity-cli/gemini-4-hydrogen-high:high
+      - 9router/oc/muse-ember-1.1-free:high
+    "antigravity-cli/*":
+      - 9router/oc/muse-ember-1.1-free:high
+
+advisor:
+  enabled: false
+  reviewMode: agent-end
+  reviewInterval: 3
+  continueSeverity: concern
+
+prewalk:
+  enabled: false
+  auto: "off"
+  into: "@smol"
+
+task:
+  eager: preferred
+
+plan:
+  defaultOnStartup: true
+
+defaultThinkingLevel: high
+update:
+  auto: true
+
+statusLine:
+  preset: compact
+  contextLine: embedded
+tui:
+  tight: false
+  renderMermaid: true
+memory:
+  backend: "off"
+autolearn:
+  enabled: true
+generate_image:
+  enabled: true
+speechgen:
+  enabled: true
+computer:
+  enabled: false
+checkpoint:
+  enabled: true
+github:
+  enabled: true
+speech:
+  enabled: false
+  enhanced: false
+theme:
+  dark: dark-arctic
+  light: dark-swamp
+providers:
+  cacheRetention: long
+display:
+  cacheMissMarker: true
+  toolActivity: detailed
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate

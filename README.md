@@ -58,7 +58,22 @@ DevForge/
 git clone https://github.com/MSC72m/DevForge.git ~/code/DevForge
 cd ~/code/DevForge
 ./scripts/sync-skills.sh
+./scripts/sync-configs.sh        # OMP + OpenCode configs, agy1/agy2 profile wrappers
+./scripts/verify.sh              # PASS / PENDING-USER / FAIL per subsystem
 ```
+
+## Agentic Setup (OMP · Antigravity · OpenCode)
+
+Full design, decisions, and operations:
+
+- `docs/ARCHITECTURE.md` — topology, provider routes, native-only compliance boundary
+- `docs/DECISIONS.md` — dated decisions (isolated HOMEs, quota-first default, assisted ≤4 subagents, 9Router free-fallback-only, skills prune)
+- `docs/MODEL-ROLES.md` — canonical role→model→effort→fallback table and presets (`assisted`/`swarm`/`free`)
+- `docs/RUNBOOK.md` — setup, quota-hit procedure, troubleshooting
+- `docs/RESEARCH.md` — sources behind the decisions
+
+Daily: `omp --preset assisted|swarm|free`, `agy1`/`agy2` for the two
+subscription profiles, `./scripts/update-all.sh` to update every layer.
 
 ### Pull Upstream Updates from Original Authors
 ```bash

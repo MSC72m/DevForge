@@ -10,8 +10,9 @@ AGENTS_DIR="${HOME}/.agents/skills"
 echo "==> Ensuring ~/.agents/skills directory exists..."
 mkdir -p "${AGENTS_DIR}"
 
-echo "==> Copying tracked skills to ~/.agents/skills..."
-cp -R "${ROOT_DIR}/skills/"* "${AGENTS_DIR}/"
+echo "==> Syncing tracked skills to ~/.agents/skills (canonical; pruned skills are removed)..."
+mkdir -p "${AGENTS_DIR}"
+rsync -a --delete --exclude '.DS_Store' "${ROOT_DIR}/skills/" "${AGENTS_DIR}/"
 
 echo "==> Symlinking skills into harness directories..."
 

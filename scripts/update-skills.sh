@@ -15,7 +15,7 @@ npx skills update -g -y || echo "Notice: Some non-standard skills skipped during
 
 echo "==> 2. Syncing updated skills and lockfile to DevForge..."
 mkdir -p "${ROOT_DIR}/skills"
-cp -R "${AGENTS_DIR}"/* "${ROOT_DIR}/skills/"
+rsync -a --delete --exclude '.DS_Store' "${AGENTS_DIR}/" "${ROOT_DIR}/skills/"
 if [ -f "${HOME}/.agents/.skill-lock.json" ]; then
   cp "${HOME}/.agents/.skill-lock.json" "${ROOT_DIR}/skills-lock.json"
 fi

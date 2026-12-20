@@ -1,6 +1,9 @@
+# TEMPLATE — sync-configs.sh substitutes __NINE_ROUTER_API_KEY__ from the
+# untracked ~/.omp/agent/.env.local (or $NINE_ROUTER_API_KEY) into the live file.
+# Never commit a real key here. Same safeguard applies to configs/opencode/.
 providers:
   9router:
-    baseUrl: "http://localhost:20128/v1"
+    baseUrl: "http://127.0.0.1:20128/v1"
     apiKey: "__NINE_ROUTER_API_KEY__"
     api: "openai-completions"
     discovery:
