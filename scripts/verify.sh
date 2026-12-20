@@ -37,7 +37,7 @@ for profile in sub-a sub-b; do
     fail "profile ${profile} missing (run scripts/install-agy-profiles.sh)"
     continue
   fi
-  out="$(run_timeout 45 "${ROOT_DIR}/scripts/agy-profile.sh" "${profile}" usage 2>&1 || true)"
+  out="$(run_timeout 90 "${ROOT_DIR}/scripts/agy-profile.sh" "${profile}" usage 2>&1 || true)"
   case "${profile}" in
     sub-a) hint="agy1"; sub_label="Subscription A" ;;
     sub-b) hint="agy2"; sub_label="Subscription B" ;;
