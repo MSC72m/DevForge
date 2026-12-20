@@ -80,9 +80,15 @@ in the untracked `~/.omp/agent/.env`):
 the *agent* inside an editor — nesting it inside OMP would stack two agent
 loops (double system prompts, double tool layers, double cost). The direct
 gateway providers above give OMP the same models + cache with one loop.
-Status 2026-12-20: no OpenCode key configured on this machine (checked env,
-OMP `.env`, OC auth store); dormant until a key is added. See RUNBOOK
-"OpenCode Go/Zen in OMP".
+Status 2026-12-20: **free instance only — no Go/Zen plan** (user-confirmed;
+no OpenCode key configured on this machine). The Go/Zen route above is
+documented for completeness and stays dormant. The active free route is the
+9Router `oc/*` bridge below, and it *does* carry prompt caching: verified
+2026-12-20 with a repeated ~2.7k-token prefix — 2,676 tokens served as
+`cache_read`, 21 uncached (cache writes report as 0 on the free pool).
+Free-tier chat models officially require the OpenCode client; 9Router is
+what bridges them into OMP. The binding constraint on this route is the
+free pool's usage limit (observed 429 with ~1h reset), not cache.
 
 ## The native-only boundary (Google Antigravity Terms §6, revised Dec 2026)
 

@@ -169,7 +169,13 @@ omp models openai             # verify
 In all cases: run `./scripts/verify.sh` afterwards; roles only change via
 `configs/omp/config.yml` in this repo, never by editing live files.
 
-## OpenCode Go/Zen in OMP (optional — prompt-cache benefit route)
+## OpenCode Go/Zen in OMP (optional — needs a paid key; currently free-only, skip)
+
+No Go/Zen plan on this machine (free OpenCode instance only, 2026-12-20) —
+the steps below are dormant documentation. On the free route, prompt caching
+already works through 9Router (`oc/*` usage shows `cache_read` tokens on
+repeated prefixes); the constraint to watch is the free pool's periodic
+429 usage limit (~1h reset when hit).
 
 Direct API providers, **not** ACP (see ARCHITECTURE "OpenCode Go/Zen"):
 

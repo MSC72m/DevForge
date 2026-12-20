@@ -84,6 +84,10 @@
     cache inside OMP. OpenCode's `acp` server is for editors hosting OpenCode
     as the agent; nesting it inside OMP stacks two agent loops — avoided.
     No key is configured yet; routes stay dormant until added + benched.
+    Free-only amendment (same day): the owner has no Go/Zen plan, only the
+    free OpenCode instance — so the active route remains 9Router `oc/*-free`,
+    which was verified to carry prompt-cache reads (2,676/2,697 tokens on a
+    repeated prefix). No ACP nesting needed for cache either.
 
 ## Standing guardrails (apply to all future changes)
 
