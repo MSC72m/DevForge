@@ -71,6 +71,13 @@
    tokens are the same risk class as Antigravity `ag/*`. No OpenAI model holds
    a role until benched and recorded in `MODEL-ROLES.md`.
 
+9. **Ember pinned as main; Collab remote work enabled (2026-12-20).**
+   `modelPreset: assisted` pinned in config so new sessions always start on
+   the quota-first Ember-main shape. `collab.autoStart: control` enabled:
+   new sessions host an E2E-encrypted Collab room guests can join by browser
+   link or `omp join`; control links are treated as passwords (view-only for
+   observers). See RUNBOOK "Remote work".
+
 ## Standing guardrails (apply to all future changes)
 
 - Unmodified official `agy` binary only; tokens never copied into OMP/OpenCode/9Router.

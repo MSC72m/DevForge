@@ -101,6 +101,44 @@ Then record the Helium bench in `docs/MODEL-ROLES.md` (Benchmark log):
 | Both subs low | `omp --preset free` until an `agy usage` reset time passes |
 | Mechanical bulk edits / data collection | Ask for `sonic` subagents (free `smol` route, step-capped) |
 
+## Remote work (Collab live sessions)
+
+Every new `omp` session auto-hosts a Collab room (`collab.autoStart: control`
+in `configs/omp/config.yml`); the host machine keeps running the agent, model
+requests, and tools. Traffic goes over `wss://my.omp.sh`, end-to-end
+AES-256-GCM encrypted — the room key lives only in the link fragment and never
+reaches the relay.
+
+**Host / get a link**
+
+```bash
+omp                      # in your project dir; banner shows the join link + QR
+omp collab list          # hosts on this machine (instance id, pid, cwd, model)
+omp collab link <pid>            # full-control link for a host
+omp collab link <pid> --view     # view-only link (observe, cannot prompt)
+```
+
+**Join from anywhere**
+
+- Browser/phone: open the link (or scan QR) — no install needed; full-control
+  links get a composer, view-only links are read-only.
+- Terminal on another machine: `omp join "<link>"` (quote it), or inside an
+  omp session: `/join "<link>"`; `/leave` restores your previous session.
+
+**Permissions:** guests (full link) can prompt, interrupt, answer host
+questions, and steer subagents; **host-only**: slash commands, shell, Python,
+skills, `/model`, `/compact`. View-only guests can only read the live
+transcript/tool cards.
+
+**Security:** possession of the link *is* the trust boundary — the control
+link (room key + write token) is a password: don't post it publicly, prefer
+`--view` for observers, and end sharing with `/collab stop` in the host TUI.
+A self-hosted relay can be set with `collab.relayUrl` if ever needed.
+
+**Stop / status:** `/collab status` (participants), `/collab stop` (end room),
+`omp collab list` (what's live). To test without disturbing work, start
+`omp --cwd /tmp` — a throwaway host in `/tmp`.
+
 ## Adding an OpenAI integration (optional — none assigned by default)
 
 Pick one route (see `ARCHITECTURE.md` → "OpenAI specifically"):
