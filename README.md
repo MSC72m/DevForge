@@ -40,13 +40,21 @@ DevForge/
 ├── skills-lock.json         # Cryptographic provenance & upstream Git origins
 ├── configs/
 │   ├── pi/                  # Pi settings & installed package registry
-│   ├── omp/                 # OMP models, compaction order, and statusLine tuning
+│   ├── omp/                 # OMP config.yml (roles/presets/fallbacks), models.yml template, agents/
 │   ├── opencode/            # OpenCode provider & agent configurations
+│   ├── antigravity/         # Per-profile agy settings templates (sub-a/sub-b; no tokens)
 │   ├── codex/               # Codex configurations & trusted projects
 │   └── mcp/                 # Canonical MCP server manifests (Playwright, etc.)
+├── docs/                    # Agentic setup: ARCHITECTURE / DECISIONS / MODEL-ROLES / RUNBOOK / RESEARCH
+├── skills-archive/          # Pruned skills (dated folders; reversible, not loaded)
 └── scripts/
-    ├── sync-skills.sh       # One-shot symlinker & environment reproduction script
-    └── update-skills.sh     # Upstream update runner (via npx skills update)
+    ├── sync-skills.sh       # Skills vault → ~/.agents/skills → harness symlinks (canonical)
+    ├── update-skills.sh     # Upstream update runner (via npx skills update)
+    ├── sync-configs.sh      # Apply canonical configs to live OMP/OpenCode homes (backups first)
+    ├── agy-profile.sh       # Run official agy under an isolated-HOME profile (sub-a/sub-b)
+    ├── install-agy-profiles.sh  # Create ~/.agy-homes/sub-a|sub-b + agy1/agy2 wrappers
+    ├── verify.sh            # PASS / PENDING-USER / FAIL health check
+    └── update-all.sh        # omp + agy + skills update, re-sync, verify
 ```
 
 ---

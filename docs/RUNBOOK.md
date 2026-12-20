@@ -41,14 +41,80 @@ Interactive steps only a human can do (browser OAuth):
 3. If both subs are low: `omp --preset free` (zero burn) until pools reset
    (`agy usage` shows reset timestamps).
 
+## Interactive logins (step-by-step — the only manual steps)
+
+### Antigravity profiles `agy1` / `agy2`
+
+Each profile is an isolated HOME (`~/.agy-homes/sub-a|sub-b`); the first run
+signs in interactively and every later run reuses the stored file token.
+
+1. Run `agy1` (Subscription A) — the first run takes ~5s longer than usual
+   (fake HOME has no Keychain → file-token fallback; this is expected).
+2. When the browser sign-in opens, sign in with **Subscription A's Google
+   account**, complete consent, return to the terminal. If it prints a code /
+   URL instead of opening a browser, open it yourself and paste the code back.
+3. At the `agy` prompt, type `/exit` (or Ctrl+C/D) to leave.
+4. Verify: `agy1 usage` must print Gemini quota lines (5-hour + weekly,
+   with percentages and reset times). If it errors with an auth message, you
+   are not signed in — repeat from step 1.
+5. Repeat with `agy2` and **Subscription B**. Never sign the same account into
+   both profiles.
+
+Wrong account in a profile? Inside that profile run `/logout`, exit, then
+`agy1`/`agy2` again and sign in with the correct subscription.
+
+### OMP native provider (`antigravity-cli`)
+
+OMP keeps its **own** `agy` login, separate from the profiles above.
+
+1. Start `omp`, run `/login antigravity-cli`.
+2. Read and accept Google's third-party-agent guidance notice.
+3. Complete the browser sign-in with **Subscription B** (this is the login the
+   Helium roles in `MODEL-ROLES.md` draw from).
+4. Verify from a shell: `omp models antigravity-cli` must list
+   `gemini-helium-*` / `gemini-4-hydrogen-*` models. "No models matching" =
+   login not completed.
+
+### After all logins: verification checklist
+
+```bash
+cd ~/code/DevForge && ./scripts/verify.sh
+# Expected: every row PASS (no PENDING-USER lines remain)
+agy1 models && agy2 models          # both must offer gemini-helium-*
+omp models antigravity-cli          # Helium roster present
+```
+
+Then record the Helium bench in `docs/MODEL-ROLES.md` (Benchmark log):
+`omp bench antigravity-cli/gemini-helium-high 9router/oc/muse-ember-1.1-free --runs 3 --profile chat`.
+
+## Which preset / profile when (decision table)
+
+| Situation | Do this |
+|---|---|
+| Everyday coding, single-file or sequential work | `omp --preset assisted` (default; ≤4 autonomous subagents, free-tier workers) |
+| Wide exploration of a big repo, large-diff review, security audit | Stay `assisted` — scout fan-out + one `reviewer` are already allowed |
+| Genuinely parallel multi-package work, or you want Helium doing implementation | `omp --preset swarm` (explicit opt-in; >4 subagents allowed) |
+| Long-running / unattended run where quota must not move | `omp --preset free` |
+| Inside `swarm`, want continuous second opinion | `/advisor on` in-session (advisor is off by default; it bills a second quota stream) |
+| Headless one-shot needing a strong second opinion | `scripts/agy-profile.sh sub-a -p "…" --mode plan --output-format json --print-timeout 10m`, check `.status` |
+| Sub-A 5h pool exhausted, Sub-B healthy | Use `agy2` for CLI/headless work; OMP Helium roles already draw on Sub-B via its own login; automatic fallback covers the gap meanwhile |
+| Both subs low | `omp --preset free` until an `agy usage` reset time passes |
+| Mechanical bulk edits / data collection | Ask for `sonic` subagents (free `smol` route, step-capped) |
+
 ## Secret rotation (one-time, outstanding)
 
-The old 9Router key was committed in plaintext in git history before the
-2026-12-20 de-secretion (working tree and live file are clean; history is
-not). Rotate it in the 9Router dashboard, then update
-`~/.omp/agent/.env.local` (`NINE_ROUTER_API_KEY=…`, 600 perms) and run
-`./scripts/sync-configs.sh`. Optionally purge history (`git filter-repo`)
-before pushing.
+Status: history was rewritten and force-pushed clean on 2026-12-20 (verified
+from a fresh clone), but the old key had been on the public remote for ~3
+months, so **rotation is still required** — assume it was copied.
+
+1. **Login:** 9Router dashboard at <http://127.0.0.1:20128> in your browser
+   (if closed, start it: `9router -t -n -H 127.0.0.1 --skip-update`).
+2. In the dashboard's API Keys section, revoke the old key (`sk-93ce…fc`)
+   and create a new one.
+3. Update the untracked local copy: set
+   `NINE_ROUTER_API_KEY=<new key>` in `~/.omp/agent/.env.local` (600 perms).
+4. Re-apply and verify: `./scripts/sync-configs.sh && ./scripts/verify.sh`
+   (the free-tier smoke row must PASS with the new key).
 
 ## Troubleshooting
 
