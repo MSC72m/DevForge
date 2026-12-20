@@ -166,6 +166,21 @@ months, so **rotation is still required** — assume it was copied.
   CLI account if needed: run bare `agy`, `/logout`, exit, run `agy` again
   and sign in with the main subscription (isolated `agy1`/`agy2` profiles
   are unaffected — they use file tokens).
+- **Keychain errors in `agy1`/`agy2` profiles** (e.g. sub-b log 2026-12-20
+  `Failed keyring SaveToken … exit status 154`): `agy` shells out to
+  `security add/find-generic-password`; in a fake HOME that either hits the
+  real login keychain or fails before falling back to the file token
+  (`antigravity-oauth-token-unified`). Both wrappers now install a
+  PATH-scoped `security` stub (`~/.agy-homes/<profile>/.shim-bin/security`
+  resp. `~/.omp/antigravity-cli/shim-bin/security`) that fails
+  generic-password calls fast (exit 154) and passes everything else through,
+  forcing file-token storage and guaranteeing the real keychain is never
+  written by profiles or by OMP's spawned `agy`. The future-dated
+  `antigravity-keyring-unavailable` marker covers the load path. Verified
+  2026-12-20: both profiles answer `usage`/`-p` correctly and the keychain
+  `mdat` is unchanged across profile runs. To see which account a profile
+  holds, grep its log (`~/.agy-homes/<profile>/.gemini/antigravity-cli/log/`)
+  for `authenticated successfully as …`.
 
 - **`omp` hangs on startup / extension load errors:** check
   `~/.omp/agent/settings.json` extensions — legacy Pi extensions importing

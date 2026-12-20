@@ -46,4 +46,27 @@ if [ -z "${GIT_CONFIG_GLOBAL:-}" ] && [ -f "${REAL_HOME}/.gitconfig" ]; then
   export GIT_CONFIG_GLOBAL="${REAL_HOME}/.gitconfig"
 fi
 
+# Keychain isolation: agy shells out to `security add/find-generic-password`.
+# In a fake HOME that writes to the REAL login keychain (overwriting the main
+# agy's token) or fails noisily (exit 154) before falling back to file storage.
+# A PATH-scoped stub makes keychain access fail fast for this process only,
+# so agy always uses the profile's file token. The marker above covers the
+# load path; the stub covers SaveToken. Non-keychain `security` calls pass
+# through to the real binary.
+SHIM_BIN="${PROFILE_HOME}/.shim-bin"
+mkdir -p "${SHIM_BIN}"
+cat > "${SHIM_BIN}/security" <<'STUB'
+#!/usr/bin/env bash
+case "$*" in
+  *generic-password*) exit 154 ;;
+esac
+exec /usr/bin/security "$@"
+STUB
+chmod +x "${SHIM_BIN}/security"
+export PATH="${SHIM_BIN}:${PATH}"
+
+# Marker in alternate candidate locations as well (cache/ and data root).
+touch -t 203601010000 "${PROFILE_HOME}/.gemini/antigravity-cli/cache/antigravity-keyring-unavailable" 2>/dev/null || true
+touch -t 203601010000 "${PROFILE_HOME}/.gemini/antigravity-cli/antigravity-keyring-unavailable" 2>/dev/null || true
+
 exec "${AGY_BIN}" "$@"

@@ -49,6 +49,25 @@ for d in "${CANDIDATES[@]}"; do
   if [ ! -e "${d}/cache/antigravity-keyring-unavailable" ]; then
     touch -t 203601010000 "${d}/cache/antigravity-keyring-unavailable" 2>/dev/null || true
   fi
+  touch -t 203601010000 "${d}/antigravity-keyring-unavailable" 2>/dev/null || true
 done
+
+# Keychain isolation (same stub as scripts/agy-profile.sh): without it, agy's
+# SaveToken writes to the REAL login keychain — overwriting the main agy
+# account — and OMP harvests no credential from its temp profile. The stub
+# makes `security add/find-generic-password` fail fast for this process so
+# agy uses its file token store inside the OMP app-data dir (harvestable),
+# and the real keychain is never touched. Non-keychain calls pass through.
+SHIM_BIN="${REAL_HOME}/.omp/antigravity-cli/shim-bin"
+mkdir -p "${SHIM_BIN}" 2>/dev/null || true
+cat > "${SHIM_BIN}/security" <<'STUB'
+#!/usr/bin/env bash
+case "$*" in
+  *generic-password*) exit 154 ;;
+esac
+exec /usr/bin/security "$@"
+STUB
+chmod +x "${SHIM_BIN}/security" 2>/dev/null || true
+export PATH="${SHIM_BIN}:${PATH}"
 
 exec "${REAL_AGY}" "$@"
