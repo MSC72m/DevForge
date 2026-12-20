@@ -45,6 +45,24 @@ for skill_dir in "${AGENTS_DIR}"/*; do
   fi
 done
 
+echo "==> Linking Antigravity priority skill paths (main home)..."
+# Per Antigravity customization discovery: personal ~/.gemini/config/skills/
+# (highest personal priority), CLI ~/.gemini/skills/ and
+# ~/.gemini/antigravity-cli/skills/ (CLI priority). Point all at the vault.
+mkdir -p "${HOME}/.gemini/config" "${HOME}/.gemini/antigravity-cli"
+ln -sfn "${AGENTS_DIR}" "${HOME}/.gemini/config/skills"
+ln -sfn "${AGENTS_DIR}" "${HOME}/.gemini/skills"
+ln -sfn "${AGENTS_DIR}" "${HOME}/.gemini/antigravity-cli/skills"
+for profile_home in "${HOME}/.agy-homes"/sub-*; do
+  if [ -d "${profile_home}" ]; then
+    mkdir -p "${profile_home}/.gemini/config" "${profile_home}/.gemini/antigravity-cli"
+    ln -sfn "${HOME}/.agents" "${profile_home}/.agents"
+    ln -sfn "${AGENTS_DIR}" "${profile_home}/.gemini/skills"
+    ln -sfn "${AGENTS_DIR}" "${profile_home}/.gemini/config/skills"
+    ln -sfn "${AGENTS_DIR}" "${profile_home}/.gemini/antigravity-cli/skills"
+  fi
+done
+
 echo "==> Syncing MCP server definitions..."
 mkdir -p "${HOME}/.omp/agent"
 if [ -f "${ROOT_DIR}/configs/mcp/omp-mcp.json" ]; then

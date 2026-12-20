@@ -65,6 +65,11 @@ STUB
 chmod +x "${SHIM_BIN}/security"
 export PATH="${SHIM_BIN}:${PATH}"
 
+# Self-heal skills visibility under the fake HOME (see install-agy-profiles.sh).
+if [ ! -e "${PROFILE_HOME}/.agents" ]; then
+  ln -s "${REAL_HOME}/.agents" "${PROFILE_HOME}/.agents" 2>/dev/null || true
+fi
+
 # Marker in alternate candidate locations as well (cache/ and data root).
 touch -t 203601010000 "${PROFILE_HOME}/.gemini/antigravity-cli/cache/antigravity-keyring-unavailable" 2>/dev/null || true
 touch -t 203601010000 "${PROFILE_HOME}/.gemini/antigravity-cli/antigravity-keyring-unavailable" 2>/dev/null || true

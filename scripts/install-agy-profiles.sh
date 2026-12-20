@@ -14,6 +14,15 @@ for profile in sub-a sub-b; do
   if [ ! -e "${marker}" ]; then
     touch -t 203601010000 "${marker}"
   fi
+  # Skills visibility: Antigravity discovers skills under HOME
+  # (~/.agents/skills, ~/.gemini/config/skills/, ~/.gemini/skills/, and for the
+  # CLI ~/.gemini/antigravity-cli/skills/). A fake HOME has none of these, so
+  # link the real vault in at every documented path.
+  ln -sfn "${HOME}/.agents" "${home_dir}/.agents"
+  mkdir -p "${home_dir}/.gemini/config" "${home_dir}/.gemini/antigravity-cli"
+  ln -sfn "${HOME}/.agents/skills" "${home_dir}/.gemini/skills"
+  ln -sfn "${HOME}/.agents/skills" "${home_dir}/.gemini/config/skills"
+  ln -sfn "${HOME}/.agents/skills" "${home_dir}/.gemini/antigravity-cli/skills"
   # Seed settings from the DevForge template (never overwrite a live profile's edits).
   settings_dst="${home_dir}/.gemini/antigravity-cli/settings.json"
   settings_src="${ROOT_DIR}/configs/antigravity/${profile}/settings.json"
