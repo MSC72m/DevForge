@@ -44,6 +44,24 @@ modelPresets:
       slow: antigravity-cli/gemini-helium-xhigh:xhigh
       advisor: antigravity-cli/gemini-helium-high:high
     defaultThinkingLevel: high
+  ultra:
+    # Optional alternative strong route: native google-ai-ultra OAuth login in
+    # OMP (/login google-ai-ultra), no ACP/agy involved. Dormant until logged
+    # in; added 2026-12-20 after antigravity-cli ACP login proved broken on
+    # macOS (see RUNBOOK troubleshooting). Bench before adopting as default.
+    modelRoles:
+      default: 9router/oc/muse-ember-1.1-free:high
+      smol: 9router/oc/deepseek-v4.1-flash-free:low
+      tiny: 9router/oc/deepseek-v4.1-flash-free:minimal
+      commit: 9router/oc/deepseek-v4.1-flash-free:low
+      memory: 9router/oc/deepseek-v4.1-flash-free:low
+      widget: 9router/oc/deepseek-v4.1-flash-free:minimal
+      task: 9router/oc/muse-ember-1.1-free:high
+      vision: 9router/oc/muse-ember-1.1-free:medium
+      plan: google-ai-ultra/gemini-4-neon:xhigh
+      slow: google-ai-ultra/gemini-4-neon:xhigh
+      advisor: google-ai-ultra/gemini-4-carbon:high
+    defaultThinkingLevel: high
   free:
     modelRoles:
       default: 9router/oc/muse-ember-1.1-free:high
@@ -77,6 +95,10 @@ enabledModels:
   - antigravity-cli/gemini-4-hydrogen-high
   - antigravity-cli/gemini-4-hydrogen-xhigh
   - antigravity-cli/gemini-4-carbon
+  - google-ai-ultra/gemini-4-neon
+  - google-ai-ultra/gemini-4-carbon
+  - google-ai-ultra/gemini-4-hydrogen
+  - google-ai-ultra/gemini-4-helium
 
 retry:
   enabled: true
@@ -114,6 +136,8 @@ retry:
       - antigravity-cli/gemini-4-hydrogen-high:high
       - 9router/oc/muse-ember-1.1-free:high
     "antigravity-cli/*":
+      - 9router/oc/muse-ember-1.1-free:high
+    "google-ai-ultra/*":
       - 9router/oc/muse-ember-1.1-free:high
 
 advisor:

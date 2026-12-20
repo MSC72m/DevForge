@@ -162,7 +162,12 @@ months, so **rotation is still required** — assume it was copied.
   store inside the OMP profile (harvestable), and pre-creates the data
   subdirs whose absence caused "summary store open failed". Verify:
   `omp token antigravity-cli --list` shows an account and
-  `omp models antigravity-cli` lists Helium. Afterwards restore the main
+  `omp models antigravity-cli` lists Helium.
+  **Status 2026-12-20: still failing after the shim** (summary-store fixed,
+  OAuth succeeds, but agy 1.6.1's ACP flow writes only to the framework
+  keychain — PATH stubs don't intercept it — and OMP harvests no account).
+  Treat the ACP route as blocked on macOS pending an OMP/agy fix and use an
+  alternative below instead of retrying. Afterwards restore the main
   CLI account if needed: run bare `agy`, `/logout`, exit, run `agy` again
   and sign in with the main subscription (isolated `agy1`/`agy2` profiles
   are unaffected — they use file tokens).
@@ -182,6 +187,20 @@ months, so **rotation is still required** — assume it was copied.
   holds, grep its log (`~/.agy-homes/<profile>/.gemini/antigravity-cli/log/`)
   for `authenticated successfully as …`.
 
+- **Alternatives when `antigravity-cli` (ACP) login is unavailable:**
+  1. **Google AI Ultra native route (recommended):** in OMP,
+     `/login google-ai-ultra` with the subscription account that is eligible
+     for the plan's third-party allowance, then verify
+     `omp models google-ai-ultra` and start sessions with `--preset ultra`
+     (`plan`/`slow` = `gemini-4-neon:xhigh`, `advisor` =
+     `gemini-4-carbon:high`, everything else free-tier as in `assisted`).
+     This is plain OMP-managed OAuth — no `agy` subprocess, no harvest step.
+     Allowance is separate from Antigravity quotas and shared across plan
+     models; bench before promoting beyond the preset.
+  2. **Profiles-only (works today, no new login):** keep Helium access via
+     `agy1`/`agy2` interactive + headless `-p` (and OpenCode's `gemini`
+     wrapper subagent); OMP `plan`/`slow` degrade to Ember-free via fallback.
+  3. **API key:** `/login google` with an AI Studio key (pay-per-token).
 - **`omp` hangs on startup / extension load errors:** check
   `~/.omp/agent/settings.json` extensions — legacy Pi extensions importing
   `@earendil-works/pi-tui` fail on OMP 19.x. Remove them (see DECISIONS #7).
