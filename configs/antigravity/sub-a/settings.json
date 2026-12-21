@@ -2,7 +2,6 @@
   "model": "Gemini Helium (High)",
   "trustedWorkspaces": [
     "~/code",
-    "~/code/example-project",
     "~"
   ]
 }

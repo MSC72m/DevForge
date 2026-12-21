@@ -71,13 +71,13 @@ else
 fi
 
 # 5. 9Router free tier (localhost only)
-http_code="$(curl -s --max-time 10 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer __NINE_ROUTER_API_KEY__" http://127.0.0.1:20128/v1/models || echo 000)"
+http_code="$(curl -s --max-time 10 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${NINE_ROUTER_API_KEY}" http://127.0.0.1:20128/v1/models || echo 000)"
 if [ "${http_code}" = "200" ]; then
   pass "9router serving on 127.0.0.1:20128"
 else
   fail "9router not answering (HTTP ${http_code}) — restart: 9router -t -n -H 127.0.0.1 --skip-update"
 fi
-chat_out="$(curl -s --max-time 90 -H "Authorization: Bearer __NINE_ROUTER_API_KEY__" -H "Content-Type: application/json" \
+chat_out="$(curl -s --max-time 90 -H "Authorization: Bearer ${NINE_ROUTER_API_KEY}" -H "Content-Type: application/json" \
   -d '{"model":"oc/muse-ember-1.1-free","messages":[{"role":"user","content":"Reply with exactly: OK"}],"max_tokens":512}' \
   http://127.0.0.1:20128/v1/chat/completions 2>/dev/null || true)"
 if echo "${chat_out}" | grep -q "OK"; then

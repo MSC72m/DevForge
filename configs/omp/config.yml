@@ -105,13 +105,11 @@ plan:
 defaultThinkingLevel: high
 modelPreset: assisted
 
-# Remote work: new sessions auto-host a Collab room (control link).
-# Guests join via browser link (no install) or `omp join "<link>"` from any
-# machine; traffic is E2E AES-256-GCM via wss://my.omp.sh, the room key lives
-# only in the link fragment. Treat the link as a password; /collab stop ends
-# sharing. See docs/RUNBOOK.md "Remote work".
-collab:
-  autoStart: control
+# Remote work: disabled by default for public safety. Uncomment to auto-host
+# a Collab room (E2E AES-256-GCM via wss://my.omp.sh; treat the link fragment
+# as a password; /collab stop ends sharing). See docs/RUNBOOK.md "Remote work".
+# collab:
+#   autoStart: control
 
 update:
   auto: true

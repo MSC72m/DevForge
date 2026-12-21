@@ -3,45 +3,6 @@ model_reasoning_effort = "low"
 personality = "pragmatic"
 notify = ["~/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 
-[projects."~/code/example-project"]
-trust_level = "trusted"
-
-[projects."~/code/example-project/buyo-autogen"]
-trust_level = "trusted"
-
-[projects."~/code/DeliveranceFlow"]
-trust_level = "trusted"
-
-[projects."~/code/openwebui-integration"]
-trust_level = "trusted"
-
-[projects."~/code/media_downloader"]
-trust_level = "trusted"
-
-[projects."~/code/sootak"]
-trust_level = "trusted"
-
-[projects."~/code/example-project"]
-trust_level = "trusted"
-
-[projects."~/code/example-project"]
-trust_level = "trusted"
-
-[projects."~/code/redis-course"]
-trust_level = "trusted"
-
-[projects."~/code/Documentation"]
-trust_level = "trusted"
-
-[projects."~/code/example-project"]
-trust_level = "trusted"
-
-[projects."~/code/FeedForge"]
-trust_level = "trusted"
-
-[projects."~/code/example-project"]
-trust_level = "trusted"
-
 [mcp_servers.playwright]
 command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--headless"]
@@ -123,9 +84,6 @@ dock-icon-preference = "codex-system"
 
 [desktop.open-in-target-preferences]
 global = "zed"
-
-[desktop.open-in-target-preferences.perPath]
-"~/code/example-project" = "zed"
 
 [features]
 js_repl = false
