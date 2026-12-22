@@ -13,20 +13,23 @@ cd ~/code/DevForge
 
 Interactive steps only a human can do (browser OAuth):
 
-1. `agy1` once → sign in with **Subscription A**. `agy2` once → **Subscription B**.
-   First run in a profile takes ~5s longer (Keychain unreachable in fake HOME →
-   file-token fallback). Done once per profile thereafter.
+1. `agy1` once → sign in with **Subscription B** (the offload account; `agy2`
+   is an alias for the same profile — see DECISIONS 2026-12-22). First run
+   takes ~5s longer (Keychain unreachable in fake HOME → file-token fallback).
+   Never sign the OMP/main account into a profile (`sub-a` was retired for
+   duplicating it).
 2. In OMP: `/login antigravity-cli` → accept Google's guidance notice → sign in
-   with Subscription B (OMP keeps this login separate from the CLI profiles).
+   with the **main account** (the higher-weekly one; OMP already holds this
+   login — its own store, separate from bare `agy`'s Keychain).
 3. `./scripts/verify.sh` → all rows PASS.
 
 ## Daily operations
 
 | Task | Command |
 |---|---|
-| Quota check (both subs) | `agy1 usage` / `agy2 usage` (5h + weekly pools per account) |
-| Models per sub | `agy1 models` / `agy2 models` |
-| Headless one-shot | `scripts/agy-profile.sh sub-a -p "<prompt>" --mode plan --output-format json --print-timeout 10m` — always check `.status` (soft-denied actions exit 0) |
+| Quota check | `agy1 usage` (offload/sub-b) and bare `agy usage` (OMP/main account) — 5h + weekly pools |
+| Models per instance | `agy1 models` (offload) / `omp models antigravity-cli` (OMP) |
+| Headless one-shot | `scripts/agy-profile.sh sub-b -p "<prompt>" --mode plan --output-format json --print-timeout 10m` — always check `.status` (soft-denied actions exit 0) |
 | Continue a headless thread | add `--conversation <id>` from the earlier JSON envelope |
 | Start OMP on a preset | `omp --preset assisted\|swarm\|free` |
 | Update everything | `./scripts/update-all.sh` (OMP, agy per profile, skills, re-sync, verify) |
@@ -36,8 +39,9 @@ Interactive steps only a human can do (browser OAuth):
 1. OMP roles on `antigravity-cli/*` auto-fall back along `retry.fallbackChains`
    to the free tier — work continues, quality drops. No action needed mid-task.
 2. To keep working at full strength: switch preset/profile manually —
-   `omp --preset swarm` already routes through the other sub's login where
-   applicable, or use `agy2` instead of `agy1` for CLI/headless work.
+   offload CLI/headless work goes to `agy1`/`agy2` (profile `sub-b`); OMP
+   Helium roles stay on the main account. When the main pool is exhausted,
+   `omp --preset free` bridges until reset.
 3. If both subs are low: `omp --preset free` (zero burn) until pools reset
    (`agy usage` shows reset timestamps).
 
@@ -45,23 +49,26 @@ Interactive steps only a human can do (browser OAuth):
 
 ### Antigravity profiles `agy1` / `agy2`
 
-Each profile is an isolated HOME (`~/.agy-homes/sub-a|sub-b`); the first run
+Both wrappers are aliases for the one offload profile: isolated HOME
+`~/.agy-homes/sub-b`, second account, own file token + lock. The first run
 signs in interactively and every later run reuses the stored file token.
+Profile `sub-a` is dormant (it duplicated the OMP/main account — ignore it).
 
-1. Run `agy1` (Subscription A) — the first run takes ~5s longer than usual
+1. Run `agy1` — the first run takes ~5s longer than usual
    (fake HOME has no Keychain → file-token fallback; this is expected).
-2. When the browser sign-in opens, sign in with **Subscription A's Google
-   account**, complete consent, return to the terminal. If it prints a code /
-   URL instead of opening a browser, open it yourself and paste the code back.
+2. When the browser sign-in opens, sign in with **Subscription B's Google
+   account** (not the main/OMP account), complete consent, return to the
+   terminal. If it prints a code / URL instead of opening a browser, open it
+   yourself and paste the code back.
 3. At the `agy` prompt, type `/exit` (or Ctrl+C/D) to leave.
 4. Verify: `agy1 usage` must print Gemini quota lines (5-hour + weekly,
    with percentages and reset times). If it errors with an auth message, you
    are not signed in — repeat from step 1.
-5. Repeat with `agy2` and **Subscription B**. Never sign the same account into
-   both profiles.
+5. `agy2` needs no separate login — it is the same profile/account as `agy1`,
+   serialized by the same lock.
 
-Wrong account in a profile? Inside that profile run `/logout`, exit, then
-`agy1`/`agy2` again and sign in with the correct subscription.
+Wrong account in the profile? Inside it run `/logout`, exit, then `agy1`
+again and sign in with Subscription B.
 
 ### OMP native provider (`antigravity-cli`)
 
@@ -69,8 +76,10 @@ OMP keeps its **own** `agy` login, separate from the profiles above.
 
 1. Start `omp`, run `/login antigravity-cli`.
 2. Read and accept Google's third-party-agent guidance notice.
-3. Complete the browser sign-in with **Subscription B** (this is the login the
-   Helium roles in `MODEL-ROLES.md` draw from).
+3. Complete the browser sign-in with the **main account** (the
+   higher-weekly-remaining one; this is the login the Helium roles in
+   `MODEL-ROLES.md` draw from — verified active 2026-12-22, no re-login
+   needed).
 4. Verify from a shell: `omp models antigravity-cli` must list
    `gemini-helium-*` / `gemini-4-hydrogen-*` models. "No models matching" =
    login not completed.
@@ -80,7 +89,7 @@ OMP keeps its **own** `agy` login, separate from the profiles above.
 ```bash
 cd ~/code/DevForge && ./scripts/verify.sh
 # Expected: every row PASS (no PENDING-USER lines remain)
-agy1 models && agy2 models          # both must offer gemini-helium-*
+agy1 models                      # offload profile must offer gemini-helium-* (agy2 = alias)
 omp models antigravity-cli          # Helium roster present
 ```
 
@@ -96,8 +105,8 @@ Then record the Helium bench in `docs/MODEL-ROLES.md` (Benchmark log):
 | Genuinely parallel multi-package work, or you want Helium doing implementation | `omp --preset swarm` (explicit opt-in; >4 subagents allowed) |
 | Long-running / unattended run where quota must not move | `omp --preset free` |
 | Inside `swarm`, want continuous second opinion | `/advisor on` in-session (advisor is off by default; it bills a second quota stream) |
-| Headless one-shot needing a strong second opinion | `scripts/agy-profile.sh sub-a -p "…" --mode plan --output-format json --print-timeout 10m`, check `.status` |
-| Sub-A 5h pool exhausted, Sub-B healthy | Use `agy2` for CLI/headless work; OMP Helium roles already draw on Sub-B via its own login; automatic fallback covers the gap meanwhile |
+| Headless one-shot needing a strong second opinion | `scripts/agy-profile.sh sub-b -p "…" --mode plan --output-format json --print-timeout 10m`, check `.status` |
+| OMP/main account pool exhausted, offload healthy | Use `agy1` (sub-b) for CLI/headless work; OMP Helium roles draw on the main account via its own login; automatic fallback covers the gap meanwhile |
 | Both subs low | `omp --preset free` until an `agy usage` reset time passes |
 | Mechanical bulk edits / data collection | Ask for `sonic` subagents (free `smol` route, step-capped) |
 
@@ -279,7 +288,7 @@ months, so **rotation is still required** — assume it was copied.
   (or let OMP manage its own copy; `PI_AGY_PATH` overrides the binary OMP uses).
 - **9Router not answering:** `lsof -nP -iTCP:20128 -sTCP:LISTEN`; restart with
   `9router -t -n -H 127.0.0.1 --skip-update`. Must stay localhost-bound.
-- **Profile login lost / wrong account:** `scripts/agy-profile.sh sub-a usage`
+- **Profile login lost / wrong account:** `scripts/agy-profile.sh sub-b usage`
   shows which pool it draws from. Re-login: run `agy1` interactively and sign
   in again. Never copy token files between profiles or tools.
 - **Config drift:** live files are generated — edit DevForge `configs/`, run

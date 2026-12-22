@@ -31,16 +31,16 @@ else
   fail "agy binary missing from PATH (restore from ~/.local/bin/agy.agybak)"
 fi
 
-# 2. Isolated-HOME profiles: usage reachable?
-for profile in sub-a sub-b; do
+# 2. Isolated-HOME offload profile: usage reachable? (sub-b via agy1; agy2 is
+# its alias. sub-a is dormant — it duplicated the OMP/main account, 2026-12-22.)
+for profile in sub-b; do
   if [ ! -d "${HOME}/.agy-homes/${profile}" ]; then
     fail "profile ${profile} missing (run scripts/install-agy-profiles.sh)"
     continue
   fi
   out="$(run_timeout 90 "${ROOT_DIR}/scripts/agy-profile.sh" "${profile}" usage 2>&1 || true)"
   case "${profile}" in
-    sub-a) hint="agy1"; sub_label="Subscription A" ;;
-    sub-b) hint="agy2"; sub_label="Subscription B" ;;
+    sub-b) hint="agy1"; sub_label="Subscription B (offload; agy2 alias)" ;;
   esac
   if echo "${out}" | grep -qi "Limit Remaining"; then
     pass "profile ${profile} signed in; quota lines present"

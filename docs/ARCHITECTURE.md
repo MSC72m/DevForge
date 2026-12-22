@@ -10,8 +10,8 @@ Interactive driver (choose one per session)
 │   └── retry.fallbackChains ──► free tier only (muse-ember → deepseek/hy4 flash)
 ├── OpenCode (secondary)               ~/.config/opencode/opencode.json ← configs/opencode/
 │   ├── model / small_model ──► 9router/oc/*-free
-│   └── gemini subagent ──► shell ──► scripts/agy-profile.sh sub-a|b -p … --output-format json
-└── agy CLI standalone                 scripts/agy-profile.sh sub-a|sub-b (isolated HOMEs)
+│   └── gemini subagent ──► shell ──► scripts/agy-profile.sh sub-b -p … --output-format json
+└── agy CLI standalone (offload)       scripts/agy-profile.sh sub-b (isolated HOME; agy1/agy2 alias)
 ```
 
 Skills are a single vault: `DevForge/skills/` → synced to `~/.agents/skills/` →
@@ -54,6 +54,11 @@ Three viable routes, in preference order for this setup:
    token routed through the proxy, that is the same raw-proxy risk class as
    Antigravity `ag/*` models. If re-added, bench first and record in
    `MODEL-ROLES.md` — `o3` would be the `slow`/advisor-shaped candidate.
+
+   Update 2026-12-22: `9router/cx/*` — backed by the owner's own active
+   Codex OAuth connections in 9Router (no direct `openai` API-key connection
+   exists) — is in `enabledModels` **enabled-only** (no role/preset/fallback
+   assignment). `kc/openai/*` remains excluded (Kilocode-OAuth backed).
 
 No OpenAI route is assigned to any role by default; the free tier + native
 Antigravity cover current needs at zero marginal cost.
@@ -134,8 +139,12 @@ subscription.
 
 ## Quota pools
 
-- Per Google account (per isolated HOME profile): 5-hour + weekly Gemini pools.
-  Check with `agy usage` under each profile (`scripts/agy-profile.sh sub-a usage`).
-- OMP `antigravity-cli` login draws from the same account pool as whichever
-  Google account it is signed into — it is a separate *login*, not a separate quota.
+- Per Google account: 5-hour + weekly Gemini pools. Two instances only:
+  (1) OMP native `antigravity-cli` + bare `agy` = the main account (the
+  higher-weekly one at last check) via separate logins/stores — same pool;
+  avoid bare `agy` in parallel with OMP Helium work. (2) Offload CLI
+  `agy1`/`agy2` (aliases, one lock) = profile `sub-b`, the second account,
+  fully isolated HOME/token. Profile `sub-a` is dormant (2026-12-22 identity
+  audit: it duplicated the main account across three token stores).
+  Check: `agy1 usage` (offload) / `agy usage` (main).
 - Free tier: no subscription quota; bounded by 9Router/OpenCode rate limits only.

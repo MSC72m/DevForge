@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Create isolated-HOME Antigravity profiles (sub-a, sub-b) and agy1/agy2 wrappers.
-# Idempotent. Does NOT log in — first interactive `agy1` / `agy2` run does that.
+# Create isolated-HOME Antigravity profiles and the agy1/agy2 wrappers.
+# Topology (2026-12-22): OMP native + bare `agy` hold the main account;
+# agy1/agy2 are aliases for the single OFFLOAD profile (sub-b, second account),
+# so offload CLI work never shares OMP's quota stream or token stores.
+# Profile sub-a is dormant (it duplicated the OMP/main account) — created
+# here only so its skills links/seeds stay valid; no wrapper routes to it.
+# Idempotent. Does NOT log in — first interactive `agy1` run does that.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -30,15 +35,18 @@ for profile in sub-a sub-b; do
     cp "${settings_src}" "${settings_dst}"
     echo "==> seeded ${settings_dst}"
   fi
-  case "${profile}" in
-    sub-a) hint="agy1" ;;
-    sub-b) hint="agy2" ;;
-  esac
-  echo "==> profile ${profile} ready at ${home_dir} (login pending: run ${hint} once)"
+  if [ "${profile}" = "sub-b" ]; then
+    echo "==> profile ${profile} ready at ${home_dir} (offload account; wrappers: agy1, agy2 alias)"
+  else
+    echo "==> profile ${profile} dormant at ${home_dir} (duplicate of OMP main account; no wrapper routes here)"
+  fi
 done
 
 mkdir -p "${BIN_DIR}"
-for pair in "agy1:sub-a" "agy2:sub-b"; do
+# agy2 kept as an alias of agy1 (same offload profile/account). The shared
+# per-profile lock in agy-profile.sh serializes both names, so the offload
+# account stays single-instance no matter which wrapper is called.
+for pair in "agy1:sub-b" "agy2:sub-b"; do
   wrapper="${pair%%:*}"
   profile="${pair##*:}"
   cat > "${BIN_DIR}/${wrapper}" <<EOF

@@ -65,6 +65,14 @@ STUB
 chmod +x "${SHIM_BIN}/security"
 export PATH="${SHIM_BIN}:${PATH}"
 
+: "${HTTPS_PROXY:=http://127.0.0.1:10808}"
+: "${HTTP_PROXY:=http://127.0.0.1:10808}"
+: "${http_proxy:=http://127.0.0.1:10808}"
+: "${https_proxy:=http://127.0.0.1:10808}"
+: "${NO_PROXY:=localhost,127.0.0.1,::1}"
+: "${no_proxy:=localhost,127.0.0.1,::1}"
+export HTTP_PROXY HTTPS_PROXY http_proxy https_proxy NO_PROXY no_proxy
+
 # Self-heal skills visibility under the fake HOME (see install-agy-profiles.sh).
 if [ ! -e "${PROFILE_HOME}/.agents" ]; then
   ln -s "${REAL_HOME}/.agents" "${PROFILE_HOME}/.agents" 2>/dev/null || true
@@ -74,4 +82,57 @@ fi
 touch -t 203601010000 "${PROFILE_HOME}/.gemini/antigravity-cli/cache/antigravity-keyring-unavailable" 2>/dev/null || true
 touch -t 203601010000 "${PROFILE_HOME}/.gemini/antigravity-cli/antigravity-keyring-unavailable" 2>/dev/null || true
 
-exec "${AGY_BIN}" "$@"
+# --- Single-instance lock (quota-safe invocation) -----------------------------
+# One agy process per profile at a time. Concurrent agy1/agy2 spawns race on
+# the profile's file token + cache DB and burn the same subscription quota
+# stream in parallel (observed as 429 storms + multi-minute hangs).
+# The lock is a mkdir pid-dir (macOS has no flock): atomic create, stale
+# holders (dead pid) are stolen, live holders are waited on up to
+# AGY_PROFILE_LOCK_TIMEOUT seconds (default 180; 0 = fail fast if busy).
+# AGY_PROFILE_NOLOCK=1 disables (escape hatch). Exit 75 = lock timeout —
+# callers/OMP fallback chains treat it as a capacity failure, not a hang.
+LOCK_DIR="${PROFILE_HOME}/.agy.lock.d"
+LOCK_PID="${LOCK_DIR}/pid"
+cleanup_lock() { rm -rf "${LOCK_DIR}"; }
+if [ "${AGY_PROFILE_NOLOCK:-0}" != "1" ]; then
+  LOCK_TIMEOUT="${AGY_PROFILE_LOCK_TIMEOUT:-180}"
+  _waited=0
+  while ! mkdir "${LOCK_DIR}" 2>/dev/null; do
+    _holder="$(cat "${LOCK_PID}" 2>/dev/null || true)"
+    if [ -n "${_holder}" ] && ! kill -0 "${_holder}" 2>/dev/null; then
+      rm -rf "${LOCK_DIR}"
+      continue
+    fi
+    if [ "${_waited}" -ge "${LOCK_TIMEOUT}" ]; then
+      echo "agy-profile: profile ${PROFILE} busy (pid ${_holder:-unknown}) after ${LOCK_TIMEOUT}s; refusing concurrent run (single-instance per profile). Raise AGY_PROFILE_LOCK_TIMEOUT to wait longer, or AGY_PROFILE_NOLOCK=1 to bypass." >&2
+      exit 75
+    fi
+    sleep 1
+    _waited=$((_waited + 1))
+  done
+  printf '%s\n' "$$" > "${LOCK_PID}"
+  trap cleanup_lock EXIT INT TERM
+fi
+
+# --- Bounded print timeout -----------------------------------------------------
+# agy --print-timeout defaults to 0 (wait forever). A hung print turn burns
+# quota indefinitely, so inject a bounded default for -p/--print unless the
+# caller already passed --print-timeout. Override with AGY_PRINT_TIMEOUT.
+_has_pt=0; _has_print=0
+for _a in "$@"; do
+  case "${_a}" in
+    --print-timeout|--print-timeout=*) _has_pt=1 ;;
+    -p|--print|--prompt|--prompt=*) _has_print=1 ;;
+  esac
+done
+if [ "${_has_print}" = "1" ] && [ "${_has_pt}" = "0" ]; then
+  set -- "$@" --print-timeout "${AGY_PRINT_TIMEOUT:-3m}"
+fi
+
+"${AGY_BIN}" "$@"
+_rc=$?
+if [ "${AGY_PROFILE_NOLOCK:-0}" != "1" ]; then
+  cleanup_lock
+  trap - EXIT INT TERM
+fi
+exit "${_rc}"

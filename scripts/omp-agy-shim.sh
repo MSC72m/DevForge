@@ -26,6 +26,40 @@ if [ -z "${REAL_AGY:-}" ] || [ ! -x "${REAL_AGY}" ]; then
   exit 1
 fi
 
+# OMP spawns --login with the real HOME: agy finds the unified session there
+# ("unified Google session is active; run 'agy login' to sign in again") and
+# prints no auth URL, so OMP aborts. Isolate HOME under the OMP login dir
+# (parent of --app-data-dir) for --login invocations only.
+_prev=""
+for _arg in "$@"; do
+  case "${_arg}" in
+    --login) _LOGIN=1 ;;
+    --app-data-dir=*|--app_data_dir=*) _APPDATA="${_arg#*=}" ;;
+  esac
+  if [ "${_prev}" = "--app-data-dir" ] || [ "${_prev}" = "--app_data_dir" ]; then
+    _APPDATA="${_arg}"
+  fi
+  _prev="${_arg}"
+done
+if [ "${_LOGIN:-0}" = "1" ] && [ -n "${_APPDATA:-}" ]; then
+  case "${_APPDATA}" in
+    */*) export HOME="$(dirname "${_APPDATA}")" ;;
+  esac
+fi
+unset _prev _arg _LOGIN _APPDATA
+
+if [ -n "${PI_AGY_SHIM_TRACE:-}" ]; then
+  printf '%s pid=%s home=%s args=%s\n' "$(date +%H:%M:%S)" "$$" "${HOME}" "$*" >> "${PI_AGY_SHIM_TRACE}"
+fi
+
+: "${HTTPS_PROXY:=http://127.0.0.1:10808}"
+: "${HTTP_PROXY:=http://127.0.0.1:10808}"
+: "${http_proxy:=http://127.0.0.1:10808}"
+: "${https_proxy:=http://127.0.0.1:10808}"
+: "${NO_PROXY:=localhost,127.0.0.1,::1}"
+: "${no_proxy:=localhost,127.0.0.1,::1}"
+export HTTP_PROXY HTTPS_PROXY http_proxy https_proxy NO_PROXY no_proxy
+
 # Candidate data dirs: explicit --app-data-dir value + HOME-join quirk path
 # + the conventional $HOME/.gemini/antigravity-cli.
 CANDIDATES=("${HOME}/.gemini/antigravity-cli")
@@ -95,7 +129,9 @@ for arg in "$@"; do
 done
 
 if [ "${IS_LOGIN}" = "1" ] && [ -n "${APPDATA}" ]; then
-  "${REAL_AGY}" "$@"
+  # agy prints the auth URL to stdout only; OMP scans stderr for it
+  # ("did not produce an authorization URL" otherwise). Duplicate, don't move.
+  "${REAL_AGY}" "$@" | tee /dev/stderr
   RC=$?
   LEGACY="${APPDATA}/antigravity-oauth-token"
   if [ ${RC} -eq 0 ] && [ ! -f "${LEGACY}" ]; then
@@ -103,6 +139,12 @@ if [ "${IS_LOGIN}" = "1" ] && [ -n "${APPDATA}" ]; then
       cp "${APPDATA}/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
     elif [ -f "${HOME}${APPDATA}/antigravity-oauth-token-unified" ]; then
       cp "${HOME}${APPDATA}/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
+    elif [ -f "${HOME}/.gemini/antigravity-cli/antigravity-oauth-token-unified" ]; then
+      cp "${HOME}/.gemini/antigravity-cli/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
+    elif [ -f "${HOME}/.gemini/antigravity-cli/cache/antigravity-oauth-token-unified" ]; then
+      cp "${HOME}/.gemini/antigravity-cli/cache/antigravity-oauth-token-unified" "${LEGACY}" && chmod 600 "${LEGACY}"
+    elif [ -f "${HOME}/.gemini/antigravity-cli/antigravity-oauth-token" ]; then
+      cp "${HOME}/.gemini/antigravity-cli/antigravity-oauth-token" "${LEGACY}" && chmod 600 "${LEGACY}"
     else
       # agy stored via framework keychain. The entry value is
       # "go-keyring-base64:<b64-encoded JSON>" — decode it to the JSON OMP

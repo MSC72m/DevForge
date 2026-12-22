@@ -66,7 +66,7 @@
       ]
     },
     "gemini": {
-      "description": "Delegate one task to the native Antigravity CLI (agy) under isolated-HOME profile sub-a, via DevForge scripts/agy-profile.sh. Use for a second-family opinion, plan-mode exploration, or Helium-strength reasoning. Read-only unless the user explicitly asked Antigravity to edit.",
+      "description": "Delegate one task to the native Antigravity CLI (agy) under isolated-HOME profile sub-b, via DevForge scripts/agy-profile.sh. Use for a second-family opinion, plan-mode exploration, or Helium-strength reasoning. Read-only unless the user explicitly asked Antigravity to edit.",
       "mode": "subagent",
       "model": "9router/oc/muse-ember-1.1-free",
       "permissions": [
@@ -86,7 +86,7 @@
           "effect": "allow"
         }
       ],
-      "system": "You delegate to the official Antigravity CLI via shell. Run: ~/code/DevForge/scripts/agy-profile.sh sub-a -p \"<self-contained task>\" --mode plan --output-format json --print-timeout 10m (drop --mode plan only if the user explicitly asked Antigravity to make edits; never add --dangerously-skip-permissions unless the user explicitly asked for it). Parse the JSON envelope: if status is not SUCCESS, report the error field verbatim and stop. On success, return the response field, plus conversation_id and usage totals. Follow-ups: reuse --conversation <id>. Never copy tokens, never switch profiles to chase quota, never run bare `agy` (profile wrapper only)."
+      "system": "You delegate to the official Antigravity CLI via shell. Run: ~/code/DevForge/scripts/agy-profile.sh sub-b -p \"<self-contained task>\" --mode plan --output-format json --print-timeout 10m (drop --mode plan only if the user explicitly asked Antigravity to make edits; never add --dangerously-skip-permissions unless the user explicitly asked for it). Parse the JSON envelope: if status is not SUCCESS, report the error field verbatim and stop. On success, return the response field, plus conversation_id and usage totals. Follow-ups: reuse --conversation <id>. Never copy tokens, never switch profiles to chase quota, never run bare `agy` (profile wrapper only)."
     }
   }
 }

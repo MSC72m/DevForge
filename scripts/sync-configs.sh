@@ -92,7 +92,8 @@ run mkdir -p "${LIVE_OC}"
 run cp "${ROOT_DIR}/configs/opencode/opencode.json" "${LIVE_OC}/opencode.json"
 
 # --- Antigravity profile settings (only seed new profiles) --------------------
-for profile in sub-a sub-b; do
+# Offload profile only; sub-a is dormant (see install-agy-profiles.sh).
+for profile in sub-b; do
   settings_dst="${HOME}/.agy-homes/${profile}/.gemini/antigravity-cli/settings.json"
   if [ ! -f "${settings_dst}" ] && [ -f "${ROOT_DIR}/configs/antigravity/${profile}/settings.json" ]; then
     run mkdir -p "$(dirname "${settings_dst}")"

@@ -1,5 +1,24 @@
 # Decisions
 
+## 2026-12-22 — agy account isolation: OMP keeps main account, offload gets the other
+
+1. **Identity audit (hash-only; no token values read or printed).** Two accounts
+   exist. Bare `agy`/main ≡ profile `sub-a` (identical quota) ≡ OMP's *active*
+   harvested login (refreshed 2026-12-22 13:47) — weekly 60% remaining that day.
+   Profile `sub-b` is the second account (weekly 23%). A stale OMP harvested
+   login for the sub-b account (last refreshed 10:09) is dormant.
+2. **Remap.** OMP native `antigravity-cli` keeps the main (higher-weekly)
+   account — already the case, no re-login needed. Offload wrappers `agy1` and
+   `agy2` both route to profile `sub-b` (`agy2` kept as an alias; the shared
+   per-profile lock serializes them, so the account stays single-instance).
+   Profile `sub-a` is dormant: nothing routes to it, because it duplicated
+   OMP's account across three token stores sharing one rotating refresh
+   family — the conflict behind parallel-use 429 bursts (manual `agy1` CLI
+   vs OMP Helium turns drawing on one quota stream).
+3. **Bare `agy`** remains the main/OMP account (real HOME + Keychain). Fine
+   alone; avoid running it in parallel with OMP Helium work. The
+   shim/`PI_AGY_PATH` login path is unaffected.
+
 ## 2026-12-20 — Agentic setup rebuild (OMP + Antigravity + OpenCode)
 
 1. **Dual-subscription topology: isolated HOMEs (`agy1`/`agy2`).**
