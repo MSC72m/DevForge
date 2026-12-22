@@ -37,6 +37,9 @@ done
 if [ -d "${LIVE_OMP}/agents" ]; then
   run cp -a "${LIVE_OMP}/agents" "${BACKUP_DIR}/omp-agents"
 fi
+if [ -d "${LIVE_OMP}/extensions" ]; then
+  run cp -a "${LIVE_OMP}/extensions" "${BACKUP_DIR}/omp-extensions"
+fi
 
 # --- 9Router key (untracked, 600) -------------------------------------------
 ENV_LOCAL="${LIVE_OMP}/.env.local"
@@ -68,6 +71,10 @@ if [ -f "${ROOT_DIR}/configs/mcp/omp-mcp.json" ]; then
 fi
 if [ -d "${ROOT_DIR}/configs/omp/agents" ]; then
   run cp -R "${ROOT_DIR}/configs/omp/agents/." "${LIVE_OMP}/agents/"
+fi
+if [ -d "${ROOT_DIR}/configs/omp/extensions" ]; then
+  run mkdir -p "${LIVE_OMP}/extensions"
+  run cp -R "${ROOT_DIR}/configs/omp/extensions/." "${LIVE_OMP}/extensions/"
 fi
 if [ -n "${KEY}" ]; then
   if [ "${DRY_RUN}" = "1" ]; then

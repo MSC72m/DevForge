@@ -58,27 +58,99 @@ modelPresets:
       slow: 9router/oc/muse-ember-1.1-free:xhigh
       advisor: 9router/oc/muse-ember-1.1-free:high
     defaultThinkingLevel: high
+  # Helium handles most work; Sol is reserved for independent deep review.
+  balanced:
+    modelRoles:
+      default: antigravity-cli/gemini-helium:high
+      task: antigravity-cli/gemini-helium:high
+      plan: antigravity-cli/gemini-helium:xhigh
+      slow: 9router/cx/gpt-6.2-sol:high
+      advisor: antigravity-cli/gemini-helium:high
+      vision: antigravity-cli/gemini-helium:high
+      judge: 9router/cx/gpt-6.2-sol:high
+      smol: 9router/oc/muse-ember-1.1-free:high
+      tiny: 9router/oc/muse-ember-1.1-free:low
+      commit: 9router/oc/muse-ember-1.1-free:low
+      memory: 9router/oc/muse-ember-1.1-free:low
+      widget: 9router/oc/muse-ember-1.1-free:medium
+    defaultThinkingLevel: high
+  # OpenAI base: Sol leads (default/plan/slow), Helium works/reviews, Ember assists.
+  openai-base:
+    modelRoles:
+      default: 9router/cx/gpt-6.2-sol:high
+      smol: 9router/oc/muse-ember-1.1-free:high
+      tiny: 9router/oc/muse-ember-1.1-free:low
+      commit: 9router/oc/muse-ember-1.1-free:low
+      memory: antigravity-cli/gemini-helium:medium
+      widget: 9router/oc/muse-ember-1.1-free:medium
+      task: antigravity-cli/gemini-helium:xhigh
+      vision: antigravity-cli/gemini-helium:high
+      plan: 9router/cx/gpt-6.2-sol:high
+      slow: 9router/cx/gpt-6.2-sol:high
+      advisor: antigravity-cli/gemini-helium:xhigh
+    defaultThinkingLevel: high
+  # Google base: Helium leads/tasks, Sol plans, Ember assists.
+  google-base:
+    modelRoles:
+      default: antigravity-cli/gemini-helium:xhigh
+      smol: 9router/oc/muse-ember-1.1-free:high
+      tiny: 9router/oc/muse-ember-1.1-free:minimal
+      commit: 9router/oc/muse-ember-1.1-free:low
+      memory: 9router/oc/muse-ember-1.1-free:low
+      widget: 9router/oc/muse-ember-1.1-free:minimal
+      task: antigravity-cli/gemini-helium:high
+      vision: 9router/oc/muse-ember-1.1-free:medium
+      plan: 9router/cx/gpt-6.2-sol:high
+      slow: 9router/cx/gpt-6.2-sol:high
+      advisor: 9router/cx/gpt-6.2-sol:high
+    defaultThinkingLevel: high
 
-# Only free-tier + native antigravity-cli models may ever be selected.
+# Allowed models: native antigravity-cli, 9router oc/* free tier, and the
+# 9router cx/* ids below (owner's own active Codex OAuth connections in
+# 9Router, added 2026-12-22). cx/gpt-6.2-sol leads openai-base/google-base
+# plan+slow; cx/gpt-6.1-terra is available for an explicit switch. All other
+# cx ids stay enabled-only (no role/preset/fallback assignment).
 # (9router ag/* and kc/* proxy models are intentionally absent — see docs/ARCHITECTURE.md)
 enabledModels:
   - antigravity-cli/gemini-helium
   - 9router/oc/muse-ember-1.1-free
+  - 9router/cx/codex-auto-review
+  - 9router/cx/gpt-6-luna
+  - "9router/cx/gpt-6-luna\\[1m\\]"
+  - 9router/cx/gpt-6.1-terra
+  - 9router/cx/gpt-6.2-astra
+  - "9router/cx/gpt-6.2-astra\\[1m\\]"
+  - 9router/cx/gpt-6.2-sol
+  - "9router/cx/gpt-6.2-sol\\[1m\\]"
+  - 9router/cx/gpt-6.3-astra
+  - "9router/cx/gpt-6.3-astra\\[1m\\]"
+  - 9router/cx/gpt-daybreak-blue-latest
 
 retry:
   enabled: true
   modelFallback: true
   fallbackOn: any
-  fallbackRevertPolicy: cooldown-expiry
+  # On 429/rate-limit, walk the fallback chain instead of same-model retry
+  # (same-model auto-retry burns the exhausted quota stream).
+  rateLimitWalksChain: true
+  # Cap retry backoff at 30s (default 300s produced the 3m+ "hangover" waits
+  # between same-model retries). And never auto-revert to a rate-limited
+  # primary: cooldown-expiry caused Helium<->Ember oscillation (429 every
+  # ~4-5m in pid 33219 log). Stay on the fallback until manually changed
+  # (/modelpreset switch, /openai-base, /google-base, or a fresh launch).
+  maxDelayMs: 30000
+  fallbackRevertPolicy: never
+  # Ember is the automatic fallback. Terra requires an explicit user switch;
+  # OMP's native fallback chains do not provide a pre-fallback confirmation.
   fallbackChains:
     default:
       - 9router/oc/muse-ember-1.1-free:high
     task:
       - 9router/oc/muse-ember-1.1-free:high
     plan:
-      - 9router/oc/muse-ember-1.1-free:xhigh
+      - 9router/oc/muse-ember-1.1-free:high
     slow:
-      - 9router/oc/muse-ember-1.1-free:xhigh
+      - 9router/oc/muse-ember-1.1-free:high
     advisor:
       - 9router/oc/muse-ember-1.1-free:high
     vision:
@@ -103,7 +175,7 @@ plan:
   defaultOnStartup: true
 
 defaultThinkingLevel: high
-modelPreset: assisted
+modelPreset: balanced
 
 # Remote work: disabled by default for public safety. Uncomment to auto-host
 # a Collab room (E2E AES-256-GCM via wss://my.omp.sh; treat the link fragment

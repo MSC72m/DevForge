@@ -1,6 +1,7 @@
 {
   "extensions": [
     "~/.pi/agent/npm/node_modules/@dietrichgebert/ponytail/pi-extension/index.js",
-    "~/.pi/agent/npm/node_modules/pi-impeccable-skill/extensions/impeccable.js"
+    "~/.pi/agent/npm/node_modules/pi-impeccable-skill/extensions/impeccable.js",
+    "~/.omp/agent/extensions/base-switch.js"
   ]
 }
